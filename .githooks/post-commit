@@ -1,0 +1,52 @@
+#!/bin/sh
+# Byabereyehe: after every commit, add an entry to the change log in CLAUDE.md
+# and fold that update into the same commit. Enable once per clone with:
+#   git config core.hooksPath .githooks
+
+# Don't run on our own amend, or in the middle of a rebase
+[ -n "$CLAUDE_LOG_RUNNING" ] && exit 0
+[ -d "$(git rev-parse --git-path rebase-merge)" ] && exit 0
+[ -d "$(git rev-parse --git-path rebase-apply)" ] && exit 0
+
+root=$(git rev-parse --show-toplevel) || exit 0
+file="$root/CLAUDE.md"
+marker='<!-- CHANGELOG:START -->'
+[ -f "$file" ] || exit 0
+grep -q "$marker" "$file" || exit 0
+
+tab=$(printf '\t')
+# Files changed in this commit, leaving out CLAUDE.md itself
+files=$(git diff-tree --no-commit-id --name-status -r -M HEAD | grep -v "${tab}CLAUDE.md\$")
+[ -z "$files" ] && exit 0
+
+date=$(git log -1 --format=%cd --date=format:'%Y-%m-%d %H:%M')
+author=$(git log -1 --format=%an)
+branch=$(git rev-parse --abbrev-ref HEAD)
+subject=$(git log -1 --format=%s)
+
+entry=$(mktemp)
+{
+  printf '### %s · %s · `%s`\n' "$date" "$author" "$branch"
+  printf '%s\n\n' "$subject"
+  printf '%s\n' "$files" | while IFS="$tab" read -r st a b; do
+    case "$st" in
+      A*) w="Added" ;;
+      M*) w="Modified" ;;
+      D*) w="Deleted" ;;
+      R*) w="Renamed"; a="$a → $b" ;;
+      C*) w="Copied"; a="$a → $b" ;;
+      *)  w="$st" ;;
+    esac
+    printf -- '- %s: `%s`\n' "$w" "$a"
+  done
+} > "$entry"
+
+# Newest entry goes right under the marker
+tmp=$(mktemp)
+awk -v m="$marker" -v f="$entry" '{ print } $0 == m { print ""; while ((getline l < f) > 0) print l }' "$file" > "$tmp" \
+  && cat "$tmp" > "$file"
+rm -f "$entry" "$tmp"
+
+git add "$file"
+CLAUDE_LOG_RUNNING=1 git commit --amend --no-edit --no-verify -q
+exit 0
