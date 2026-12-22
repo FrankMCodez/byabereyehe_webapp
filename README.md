@@ -10,7 +10,8 @@ Get Home Safe.*
 
 - `index.html` — the whole webapp mockup in one self-contained file
   (HTML + CSS + JavaScript, no build step). It includes:
-  - Web app, Mobile app and Concept notes views
+  - Web app and Mobile app views (the Concept note button opens
+    `concept-note.html`)
   - Event discovery with search and category/date/budget filters
     (December 2026 Kigali listings sourced from Facebook Events and
     Instagram, each with its source link)
@@ -23,7 +24,11 @@ Get Home Safe.*
   - Light/Dark mode and a Normal/Festive season switch with distinct
     colour palettes (Rwandan-inspired colours and imigongo patterns)
   - Ride Me Home flow: fare estimate, verified driver, SOS, trip sharing
-- `.vscode/` — recommended VS Code extension and editor settings
+- `concept-note.html` — the concept note on its own page: problem, journey,
+  modules and phases, roles, architecture, roadmap, seasonal themes and
+  the logo vote
+- `CLAUDE.md` — project notes and an automatic change log (see the file
+  for the one-time `git config core.hooksPath .githooks` setup)
 - `SETUP-VSCODE-GITHUB.md` — step-by-step: open in VS Code, run locally,
   create the GitHub repo and push, so development continues from there
 

@@ -15,6 +15,7 @@ Repository: https://github.com/FrankMCodez/byabereyehe_webapp. Work on the `main
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The whole mockup: HTML, CSS and JavaScript in one file, no build step |
+| `concept-note.html` | The concept note as its own page (problem, journey, roles, stack, roadmap, logo vote), linked from the app's Concept note button |
 | `README.md` | Overview, how to run, next development steps |
 | `SETUP-VSCODE-GITHUB.md` | Opening in VS Code and pushing to GitHub |
 | `CLAUDE.md` | This file: project notes and the automatic change log |
@@ -60,6 +61,13 @@ git config core.hooksPath .githooks
 Each person who clones the repository runs this command once. Git doesn't switch hooks on by itself, for security reasons.
 
 <!-- CHANGELOG:START -->
+
+### 2026-12-22 18:45 · Frank Shimirwa Muyoboke · `develop`
+Move concept note to its own page
+
+- Modified: `README.md`
+- Added: `concept-note.html`
+- Modified: `index.html`
 
 ### 2026-12-22 18:22 · Frank Shimirwa Muyoboke · `develop`
 Add CLAUDE.md with automatic change log

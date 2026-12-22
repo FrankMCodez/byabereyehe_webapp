@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-season="festive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>BYABEREYEHE — Concept note</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== SEASON × THEME PALETTES (4 combinations) =====
+   FESTIVE = Christmas: cream/white, festive red, pine green, gold/yellow
+   NORMAL  = everyday Kigali: sky blue + deep navy/teal, warm amber accent, NO festive red, NO gold/cream dominance */
+:root{--radius:18px}
+:root[data-theme="dark"][data-season="festive"],:root[data-theme="dark"]:not([data-season]){color-scheme:dark;--imigongo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Crect width='64' height='16' fill='%23171310'/%3E%3Cpolygon points='0,16 8,2 16,16' fill='%23fff8e7'/%3E%3Cpolygon points='16,16 24,2 32,16' fill='%23dc2626'/%3E%3Cpolygon points='32,16 40,2 48,16' fill='%2315803d'/%3E%3Cpolygon points='48,16 56,2 64,16' fill='%23f2b01e'/%3E%3C/svg%3E");--bg:#0b120e;--bg2:#0e1a12;--panel:#14231a;--panel2:#1a2e20;--line:#35543f;--input:#0a140d;--amber:#ffb020;--amber2:#ffcf6b;--amber-dim:#3d2c07;--amber-border:#a07d1c;--text:#fffaf0;--muted:#d6e8d8;--muted2:#a3bfa9;--green:#4ade80;--red:#ff5757;--sky:#ff5757;--rwgreen:#22a35a;--gold:#f2b01e;--topbar-bg:rgba(11,18,14,.96);--toggle-bg:#050a07;--hero-bg:radial-gradient(600px 300px at 15% 0%,rgba(242,176,30,.32),transparent),radial-gradient(500px 260px at 90% 10%,rgba(220,38,38,.28),transparent),linear-gradient(135deg,#14532d,#0b120e);--hero-p:#e8f0e4;--pill-bg:rgba(0,0,0,.45);--pill-line:rgba(255,248,231,.22);--map-bg:radial-gradient(400px 200px at 30% 20%,rgba(220,38,38,.22),transparent),linear-gradient(160deg,#17351f,#0e1a12);--road:rgba(255,248,231,.12);--phone-bg:#08100a;--tabbar-bg:#14231a;--bar-bg:#2a3d2e;--outline:rgba(255,248,231,.30)}
+:root[data-theme="light"][data-season="festive"]{color-scheme:light;--imigongo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Crect width='64' height='16' fill='%2327130a'/%3E%3Cpolygon points='0,16 8,2 16,16' fill='%23fff8e7'/%3E%3Cpolygon points='16,16 24,2 32,16' fill='%23dc2626'/%3E%3Cpolygon points='32,16 40,2 48,16' fill='%2315803d'/%3E%3Cpolygon points='48,16 56,2 64,16' fill='%23f2b01e'/%3E%3C/svg%3E");--bg:#fff8e7;--bg2:#fef3d8;--panel:#fffdf6;--panel2:#fff7e0;--line:#dec27f;--input:#fffdf6;--amber:#c47a00;--amber2:#8f1d1d;--amber-dim:#fdeec3;--amber-border:#c0262c;--text:#1c2e1c;--muted:#40543f;--muted2:#5c7263;--green:#15803d;--red:#c81e1e;--sky:#dc2626;--rwgreen:#15803d;--gold:#b45309;--topbar-bg:rgba(255,248,231,.97);--toggle-bg:#fdeec3;--hero-bg:radial-gradient(600px 300px at 15% 0%,rgba(242,176,30,.45),transparent),radial-gradient(500px 260px at 90% 10%,rgba(220,38,38,.16),transparent),linear-gradient(135deg,#fef3c7,#dcfce7);--hero-p:#334d33;--pill-bg:rgba(255,255,255,.62);--pill-line:rgba(28,46,28,.22);--map-bg:radial-gradient(400px 200px at 30% 20%,#fecaca,transparent),linear-gradient(160deg,#dcfce7,#fff8e7);--road:rgba(28,46,28,.16);--phone-bg:#fffdf6;--tabbar-bg:#fff7e0;--bar-bg:#e7d9ba;--outline:rgba(28,46,28,.38)}
+:root[data-theme="dark"][data-season="normal"]{color-scheme:dark;--imigongo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Crect width='64' height='16' fill='%23071a2e'/%3E%3Cpolygon points='0,16 8,2 16,16' fill='%23e0f2fe'/%3E%3Cpolygon points='16,16 24,2 32,16' fill='%2338bdf8'/%3E%3Cpolygon points='32,16 40,2 48,16' fill='%2314b8a6'/%3E%3Cpolygon points='48,16 56,2 64,16' fill='%23f59e0b'/%3E%3C/svg%3E");--bg:#06121f;--bg2:#081a2e;--panel:#0c2238;--panel2:#102a44;--line:#1e4d6b;--input:#071a2c;--amber:#38bdf8;--amber2:#7dd3fc;--amber-dim:#082f49;--amber-border:#0284c7;--text:#f0f9ff;--muted:#bcd9ee;--muted2:#8fb0c7;--green:#2dd4bf;--red:#f87171;--sky:#38bdf8;--rwgreen:#14b8a6;--gold:#f59e0b;--topbar-bg:rgba(6,18,31,.96);--toggle-bg:#04101e;--hero-bg:radial-gradient(600px 300px at 15% 0%,rgba(56,189,248,.38),transparent),radial-gradient(500px 260px at 90% 10%,rgba(20,184,166,.28),transparent),linear-gradient(135deg,#0c2d48,#06121f);--hero-p:#dbeafe;--pill-bg:rgba(2,20,36,.55);--pill-line:rgba(125,211,252,.28);--map-bg:radial-gradient(400px 200px at 30% 20%,rgba(56,189,248,.28),transparent),linear-gradient(160deg,#0c2d48,#081a2e);--road:rgba(125,211,252,.16);--phone-bg:#050f1a;--tabbar-bg:#0c2238;--bar-bg:#14344d;--outline:rgba(125,211,252,.38)}
+:root[data-theme="light"][data-season="normal"]{color-scheme:light;--imigongo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Crect width='64' height='16' fill='%230c2d48'/%3E%3Cpolygon points='0,16 8,2 16,16' fill='%23e0f2fe'/%3E%3Cpolygon points='16,16 24,2 32,16' fill='%2338bdf8'/%3E%3Cpolygon points='32,16 40,2 48,16' fill='%2314b8a6'/%3E%3Cpolygon points='48,16 56,2 64,16' fill='%23f59e0b'/%3E%3C/svg%3E");--bg:#eef6fb;--bg2:#e0eef7;--panel:#ffffff;--panel2:#f0f8ff;--line:#a9cde6;--input:#ffffff;--amber:#0284c7;--amber2:#075985;--amber-dim:#e0f2fe;--amber-border:#0284c7;--text:#0c2d48;--muted:#33566e;--muted2:#56748c;--green:#0f766e;--red:#dc2626;--sky:#0284c7;--rwgreen:#0d9488;--gold:#b45309;--topbar-bg:rgba(238,246,251,.97);--toggle-bg:#dbeafe;--hero-bg:radial-gradient(600px 300px at 15% 0%,rgba(56,189,248,.42),transparent),radial-gradient(500px 260px at 90% 10%,rgba(245,158,11,.14),transparent),linear-gradient(135deg,#bae6fd,#e0f2fe 55%,#f0f9ff);--hero-p:#1e3a4f;--pill-bg:rgba(255,255,255,.68);--pill-line:rgba(12,45,72,.20);--map-bg:radial-gradient(400px 200px at 30% 20%,#bae6fd,transparent),linear-gradient(160deg,#e0f2fe,#f0f9ff);--road:rgba(12,45,72,.15);--phone-bg:#ffffff;--tabbar-bg:#f0f8ff;--bar-bg:#cbdceb;--outline:rgba(12,45,72,.38)}
+/* Season-scoped component colours — Discover, cards, buttons, pins, pattern */
+:root[data-season="festive"] .card::before{background:linear-gradient(90deg,#dc2626,#f2b01e,#15803d,#fff8e7)}
+:root[data-season="normal"] .card::before{background:linear-gradient(90deg,#0284c7,#38bdf8,#14b8a6,#f59e0b)}
+:root[data-season="festive"] .btn-amber{background:linear-gradient(135deg,#f2b01e,#f59e0b);color:#1a1200}
+:root[data-season="normal"] .btn-amber{background:linear-gradient(135deg,#0284c7,#075985);color:#fff}
+:root[data-season="normal"][data-theme="dark"] .btn-amber{background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#082f49}
+:root[data-season="normal"] .logo-mark{background:linear-gradient(135deg,#38bdf8,#0369a1);color:#fff}
+:root[data-season="normal"] .logo-mark::after{background:#e0f2fe}
+:root[data-season="festive"] .pin{background:#f2b01e;color:#171000}:root[data-season="festive"] .pin::after{border-top-color:#f2b01e}
+:root[data-season="festive"] .pin.alt{background:#dc2626;color:#fff}:root[data-season="festive"] .pin.alt::after{border-top-color:#dc2626}
+:root[data-season="normal"] .pin{background:#0284c7;color:#fff}:root[data-season="normal"] .pin::after{border-top-color:#0284c7}
+:root[data-season="normal"] .pin.alt{background:#14b8a6;color:#04201c}:root[data-season="normal"] .pin.alt::after{border-top-color:#14b8a6}
+:root[data-season="festive"] .bar i{background:linear-gradient(90deg,#15803d,#f2b01e)}
+:root[data-season="normal"] .bar i{background:linear-gradient(90deg,#0284c7,#14b8a6)}
+:root[data-season="festive"] .hero{border-color:#c9a227;box-shadow:inset 0 0 0 1px rgba(220,38,38,.12)}
+:root[data-season="normal"] .hero{border-color:var(--amber-border);box-shadow:inset 0 0 0 1px rgba(56,189,248,.14)}
+:root[data-season="normal"] .chip.active{background:#0284c7;border-color:#0284c7;color:#fff}
+:root[data-season="normal"][data-theme="dark"] .chip.active{background:#38bdf8;border-color:#38bdf8;color:#082f49}
+:root[data-season="festive"] .chip.active{background:#dc2626;border-color:#dc2626;color:#fff}
+:root[data-season="festive"][data-theme="dark"] .chip.active{background:#f2b01e;border-color:#f2b01e;color:#1a1200}
+:root[data-season="normal"] .main-toggle button.active{background:linear-gradient(135deg,#0284c7,#075985);color:#fff;box-shadow:0 4px 20px rgba(14,165,233,.35)}
+:root[data-season="normal"][data-theme="dark"] .main-toggle button.active{background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#082f49}
+:root[data-season="festive"] .main-toggle button.active{background:linear-gradient(135deg,#f2b01e,#ffb020);color:#171000}
+:root[data-season="normal"] .season-switch button.active,:root[data-season="normal"] .theme-switch button.active{background:#0284c7;color:#fff}
+:root[data-season="normal"][data-theme="dark"] .season-switch button.active,:root[data-season="normal"][data-theme="dark"] .theme-switch button.active{background:#38bdf8;color:#082f49}
+:root{transition:none}body{transition:background .25s ease,color .25s ease}.hero,.card,.panel,.filters,.topbar,.phone{transition:background .25s ease,border-color .25s ease,color .25s ease}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .25s ease,color .25s ease}
+button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:48px}button:active{transform:scale(.98)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+a{color:var(--amber2)}::placeholder{color:var(--muted2)}
+.topbar{position:sticky;top:0;z-index:50;background:var(--topbar-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:14px 16px 12px}
+.brandrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-mark{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--amber));color:#1a1200;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:32px;line-height:1;position:relative;flex-shrink:0}
+.logo-mark::after{content:"";width:10px;height:10px;background:#1a1200;border-radius:50%;position:absolute;bottom:9px;left:50%;transform:translateX(-50%)}
+.brand h1{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;letter-spacing:.02em;margin:0;line-height:1}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:600}
+.brand p b{color:var(--amber2)}
+.theme-switch,.season-switch{display:flex;background:var(--toggle-bg);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.theme-switch button,.season-switch button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:10px 14px;font-weight:800;min-height:48px;font-size:14px;white-space:nowrap}
+.theme-switch button.active,.season-switch button.active{background:var(--amber);color:#1a1200;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.season-switch button.active{background:var(--rwgreen);color:#fff}
+.season-mini{border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:999px;padding:8px 10px;font-weight:800;font-size:12px;min-height:40px;white-space:nowrap}
+.theme-mini{border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:999px;padding:8px 10px;font-weight:800;font-size:12px;min-height:40px}
+.imigongo{height:14px;background-image:var(--imigongo);background-repeat:repeat-x;background-size:auto 100%;border-radius:3px}
+.imigongo.slim{height:10px;border-radius:0}
+.main-toggle{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;background:var(--toggle-bg);border:1px solid var(--line);padding:6px;border-radius:999px}
+.main-toggle button{border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:800;font-size:15px;padding:14px 8px;min-height:56px}
+.main-toggle button.active{background:var(--amber);color:#171000;box-shadow:0 4px 20px rgba(255,176,32,.35)}
+.main-toggle button:active{transform:scale(.98)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+.view{display:none}.view.active{display:block}
+.start-here{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;background:var(--amber-dim);border:1px solid var(--amber-border);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.start-here span{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.start-here i{font-style:normal;background:var(--amber);color:#1a1200;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
+.hero{background:var(--hero-bg);border:1px solid var(--amber-border);border-radius:24px;padding:36px 22px;overflow:hidden;position:relative}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:12px;background-image:var(--imigongo);background-repeat:repeat-x;background-size:auto 100%}
+.hero::before{top:0}.hero::after{bottom:0}
+.hero h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(32px,5vw,54px);line-height:.98;margin:8px 0 10px}
+.hero h2 span{color:var(--amber2)}
+.hero p{color:var(--hero-p);max-width:620px;line-height:1.6;margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pill-bg);border:1px solid var(--pill-line);color:var(--text);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tonight-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}@media(max-width:620px){.tonight-row{grid-template-columns:1fr}}
+.tonight-card{text-align:left;background:var(--pill-bg);border:1px solid var(--amber-border);color:var(--text);border-radius:14px;padding:12px 14px;display:grid;gap:2px;min-height:56px;font-size:15px}
+.tonight-card span{color:var(--muted);font-size:13px;font-weight:600}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-amber{background:linear-gradient(135deg,var(--gold),var(--amber));color:#1a1200}.btn-outline{background:transparent;color:var(--text);border:1px solid var(--outline)}.btn-dark{background:#17130c;color:#fff8ec;border:1px solid var(--line)}.btn:active{transform:scale(.97)}
+.btn-sm{min-height:40px;padding:8px 14px;font-size:14px}
+.webnav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 4px}
+.webnav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:10px 16px;font-weight:800;min-height:48px}
+.webnav button.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.section{display:none}.section.active{display:block}
+.rail-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 10px}
+.rail-head h3{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;margin:0}
+.rail-head span{color:var(--amber2);font-weight:800;font-size:13px}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.filters input[type=search],.filters select,.form input,.form select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;min-height:50px}
+.filter-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+@media(max-width:800px){.filter-grid{grid-template-columns:1fr 1fr}.filter-grid input{grid-column:span 2}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--input);color:var(--muted);padding:9px 13px;border-radius:999px;font-weight:700;font-size:13px;min-height:40px}
+.chip.active{background:var(--amber);color:#111;border-color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .1s ease}
+.card::before{content:"";height:4px;background:linear-gradient(90deg,var(--sky),var(--gold),var(--rwgreen));flex-shrink:0}
+.card:active{transform:scale(.99)}
+.card-top{padding:16px 16px 0}
+.badge{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.badge-fb{background:#1877f2;color:#fff}.badge-ig{background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);color:#fff}.badge-cat{background:var(--amber-dim);color:var(--amber2);border:1px solid var(--amber-border)}
+.card h3{font-size:19px;line-height:1.2;margin:10px 0 6px;font-weight:800}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.5}
+.price{font-weight:800;color:var(--amber2);margin-top:8px}
+.card-actions{display:flex;gap:8px;padding:14px 16px 16px;margin-top:auto}
+.card-actions button{flex:1}
+.card-actions .icon-btn{flex:0 0 48px}
+.icon-btn{width:48px;flex:0 0 48px !important;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font-size:18px}
+.icon-btn.saved{background:var(--amber);color:#111}
+.detail{background:var(--panel2);border:1px solid var(--amber-border);border-radius:22px;padding:22px;margin:18px 0;display:none;scroll-margin-top:215px}
+.card{cursor:pointer}.m-card{cursor:pointer}
+#eventGrid,#venueGrid,#filtersBox{scroll-margin-top:215px}
+@media(max-width:700px){#eventGrid,#venueGrid,#filtersBox{scroll-margin-top:185px}}
+.m-detail-head{position:sticky;top:-14px;background:var(--phone-bg);padding:10px 0 8px;z-index:5;margin:-6px 0 8px}
+@media(max-width:700px){
+.topbar-inner{padding:8px 10px 8px}
+.brandrow{gap:6px 8px;flex-wrap:wrap}
+.logo-mark{width:38px;height:38px;font-size:22px;border-radius:10px}
+.logo-mark::after{width:7px;height:7px;bottom:6px}
+.brand h1{font-size:20px;line-height:1}
+.brand p{display:none}
+.topbar-inner .pill{display:none}
+.brand{flex:1 1 auto;min-width:0}
+.theme-switch,.season-switch{margin-left:0;padding:3px;gap:3px;flex:1 1 165px;min-width:0;max-width:100%}
+.theme-switch button,.season-switch button{min-height:44px;padding:8px 6px;font-size:12.5px;flex:1;min-width:0}
+.main-toggle{margin-top:8px;padding:4px;gap:4px}
+.main-toggle button{min-height:44px;padding:9px 4px;font-size:13px}
+.topbar-inner>p.small{display:none}
+.topbar-inner .imigongo{height:8px;margin-top:8px !important}
+.wrap{padding:12px 12px 32px}
+.detail{scroll-margin-top:185px;padding:16px}
+.hero{padding:28px 16px}
+.start-here{font-size:13px;padding:8px 10px}
+.phone-screen{height:620px}
+}
+.detail.open{display:block}
+.detail h3{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;margin:6px 0}
+.crumb{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 10px}.crumb b{color:var(--text)}
+.promo-strip{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--amber-dim);border:1px solid var(--amber-border);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+.empty-state{grid-column:1/-1;background:var(--panel);border:1px dashed var(--amber-border);border-radius:18px;padding:26px;text-align:center;display:grid;gap:8px;justify-items:center}
+.empty-state p{color:var(--muted);margin:0;line-height:1.5}
+.kin{color:var(--amber2);font-weight:800;margin:2px 0 8px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}@media(max-width:800px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h4{margin:0 0 10px;font-size:16px}
+.qr{width:150px;height:150px;background:#fff;padding:10px;border-radius:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.qr i{background:#111;display:block}.qr i:nth-child(3n){opacity:.2}.qr i:nth-child(5n){background:var(--amber)}
+.mapbox{position:relative;background:var(--map-bg);border:1px solid var(--line);border-radius:22px;min-height:420px;overflow:hidden}
+.mapbox.is-satellite{background:radial-gradient(300px 180px at 22% 28%,rgba(101,163,58,.55),transparent 70%),radial-gradient(340px 200px at 78% 62%,rgba(84,102,42,.6),transparent 70%),radial-gradient(200px 140px at 55% 18%,rgba(120,92,48,.5),transparent 70%),linear-gradient(160deg,#33451f,#1e2b12 55%,#2a2113);border-color:#5a6b3a}
+.mapbox.is-satellite::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(24deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px),repeating-linear-gradient(-32deg,rgba(0,0,0,.14) 0 18px,transparent 18px 36px);pointer-events:none}
+.mapbox.is-satellite .road{background:rgba(255,248,220,.42);box-shadow:0 0 0 1px rgba(0,0,0,.25);z-index:1}
+.mapbox.is-satellite .satellite-label{display:block}
+.satellite-label{display:none;position:absolute;left:10px;top:10px;z-index:4;background:rgba(10,16,6,.78);color:#fef9c3;border:1px solid rgba(254,249,195,.4);padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.map-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.map-layer svg{width:100%;height:100%;display:block}
+.map-tag{position:absolute;z-index:3;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.map-tag.bike{background:#0f766e;color:#fff;border-color:#0f766e}
+.map-controls{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;display:grid;gap:12px}
+.map-controls.compact{padding:10px;margin:0 0 10px}
+.map-control-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.map-control-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:12px;min-width:92px}
+.map-type-toggle{display:flex;background:var(--toggle-bg);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.map-type-toggle button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:10px 18px;font-weight:800;min-height:48px;font-size:14px}
+.map-type-toggle button.active{background:var(--amber);color:#171000;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+:root[data-season="normal"] .map-type-toggle button.active{background:#0284c7;color:#fff}
+:root[data-season="normal"][data-theme="dark"] .map-type-toggle button.active{background:#38bdf8;color:#082f49}
+.map-detail-chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.map-detail-chip{border:1px solid var(--line);background:var(--input);color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:800;font-size:13.5px;min-height:48px}
+.map-detail-chip[aria-pressed="true"]{background:var(--amber);color:#111;border-color:var(--amber);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+:root[data-season="normal"] .map-detail-chip[aria-pressed="true"]{background:#0284c7;color:#fff;border-color:#0284c7}
+:root[data-season="normal"][data-theme="dark"] .map-detail-chip[aria-pressed="true"]{background:#38bdf8;color:#082f49;border-color:#38bdf8}
+:root[data-season="festive"][data-theme="dark"] .map-detail-chip[aria-pressed="true"]{background:#f2b01e;color:#171000;border-color:#f2b01e}
+.map-legend{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+.map-legend:empty{display:none}
+.legend-item{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
+.legend-line{width:26px;height:5px;border-radius:99px;display:inline-block;flex-shrink:0}
+.legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex-shrink:0;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.streetview-panel{margin-top:12px;background:var(--panel);border:1px solid var(--amber-border);border-radius:18px;overflow:hidden}
+.streetview-scene{position:relative;min-height:190px;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 42%,#fef3c7 43%,#78716c 43.2%,#57534e 100%);overflow:hidden}
+:root[data-theme="dark"] .streetview-scene{background:linear-gradient(180deg,#0c2d48 0%,#164e63 42%,#713f12 43%,#292524 43.2%,#1c1917 100%)}
+.streetview-body{padding:14px}
+.dir-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.road{position:absolute;background:var(--road);height:10px;border-radius:999px;transform:rotate(-18deg);z-index:1}
+.pin{position:absolute;z-index:6;transform:translate(-50%,-100%);background:var(--amber);color:#171000;border:0;border-radius:999px;padding:9px 12px;font-weight:800;font-size:13px;min-height:44px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.pin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--amber);border-bottom:0}
+.pin.alt{background:var(--sky);color:#fff}.pin.alt::after{border-top-color:var(--sky)}
+.form{display:grid;gap:12px}.form label{font-size:13px;font-weight:700;color:var(--muted);display:grid;gap:6px}
+.stars button{background:none;border:0;font-size:28px;color:var(--muted2);padding:4px;min-height:44px;min-width:44px}.stars button.on{color:var(--amber)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:24px;background:#fff;color:#111;padding:13px 16px;border-radius:999px;font-weight:800;z-index:100;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.phone-wrap{display:flex;justify-content:center;padding:10px 0}
+.phone{width:100%;max-width:410px;background:var(--phone-bg);border:1px solid var(--line);border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+@media(max-width:480px){.phone{border-radius:22px}}
+.phone-screen{height:680px;display:flex;flex-direction:column}
+.phone-head{padding:16px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phone-body{flex:1;overflow-y:auto;padding:14px}
+.phone-tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--tabbar-bg);padding:8px 4px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.phone-tabbar button{background:none;border:0;color:var(--muted2);font-size:11px;font-weight:800;padding:8px 2px;min-height:52px;border-radius:12px}
+.phone-tabbar button span{display:block;font-size:19px;margin-bottom:2px}
+.phone-tabbar button.active{color:var(--amber2);background:var(--amber-dim)}
+.m-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.m-screen{display:none}.m-screen.active{display:block}
+.note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:700px){.note-grid{grid-template-columns:1fr}}
+.logo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}@media(max-width:900px){.logo-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){.logo-grid{grid-template-columns:1fr}}
+.logo-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.logo-visual{height:84px;display:grid;place-items:center;font-size:44px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpi{grid-template-columns:repeat(2,1fr)}}
+.kpi div{background:var(--input);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{font-size:22px;display:block}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.bar{flex:1;height:10px;background:var(--bar-bg);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rwgreen),var(--gold))}
+.table{width:100%;border-collapse:collapse;font-size:14px}.table td,.table th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.vote-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.small{font-size:12.5px;color:var(--muted);line-height:1.5}
+.hidden{display:none !important}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--amber)}
+label.radio{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;min-height:48px;cursor:pointer}
+/* ===== REAL MAP (Leaflet · OpenStreetMap / Esri-Maxar) ===== */
+.mapbox.leaflet-map{position:relative;z-index:0;padding:0;background:#aad3df}
+#mapBox{height:440px;min-height:440px}
+#mobileMapBox{height:320px;min-height:320px}
+.leaflet-container{font-family:Manrope,system-ui,sans-serif;font-size:12px;border-radius:22px}
+.leaflet-control-attribution{background:rgba(255,255,255,.82) !important;color:#333 !important;font-size:10px !important;line-height:1.35 !important;padding:2px 6px;max-width:100%}
+.leaflet-control-attribution a{color:#0b5cad !important}
+.leaflet-control-zoom a{min-height:34px;width:34px;line-height:34px}
+.leaflet-pin-wrap{background:transparent;border:0}
+.leaflet-pin{display:block;transform:translate(-50%,-100%);background:var(--amber);color:#171000;border:0;border-radius:999px;padding:8px 11px;font-weight:800;font-size:12.5px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35);position:relative;font-family:Manrope,system-ui,sans-serif;cursor:pointer;text-align:center}
+.leaflet-pin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--amber);border-bottom:0}
+:root[data-season="festive"] .leaflet-pin{background:#f2b01e;color:#171000}:root[data-season="festive"] .leaflet-pin::after{border-top-color:#f2b01e}
+:root[data-season="festive"] .leaflet-pin.alt{background:#dc2626;color:#fff}:root[data-season="festive"] .leaflet-pin.alt::after{border-top-color:#dc2626}
+:root[data-season="normal"] .leaflet-pin{background:#0284c7;color:#fff}:root[data-season="normal"] .leaflet-pin::after{border-top-color:#0284c7}
+:root[data-season="normal"] .leaflet-pin.alt{background:#14b8a6;color:#04201c}:root[data-season="normal"] .leaflet-pin.alt::after{border-top-color:#14b8a6}
+.leaflet-layer-label{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25);font-family:Manrope,system-ui,sans-serif}
+.leaflet-layer-label.bike{background:#0f766e;color:#fff;border-color:#0f766e}
+.map-fallback{position:absolute;inset:0;z-index:1200;display:none;place-items:center;background:rgba(10,18,24,.72);color:#fff;text-align:center;padding:20px;border-radius:22px}
+.map-fallback.show{display:grid}
+.map-fallback div{max-width:340px}
+.map-fallback b{font-size:16px;display:block;margin-bottom:6px}
+.map-fallback p{margin:0;font-size:13px;line-height:1.5;color:#e5e7eb}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<div class="brandrow"><div class="logo-mark">?</div><div class="brand"><h1>BYABEREYEHE</h1><p>by <b>Datanomics Technologies</b> · Discover Kigali. Experience More. Get Home Safe.</p></div><span class="pill" style="margin-left:auto">Clickable mockup • No real bookings</span><div class="season-switch" role="group" aria-label="Choose Normal or Festive season theme"><button data-season-btn="normal" onclick="setSeason('normal')" aria-label="Switch to Normal season theme">Normal</button><button data-season-btn="festive" class="active" onclick="setSeason('festive')" aria-label="Switch to Festive season theme">🎄 Festive</button></div><div class="theme-switch" role="group" aria-label="Choose light or dark mode"><button id="thLight" onclick="setTheme('light')" aria-label="Switch to light mode">☀️ Light</button><button id="thDark" class="active" onclick="setTheme('dark')" aria-label="Switch to dark mode">🌙 Dark</button></div></div>
+<nav class="main-toggle" aria-label="Pages" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<button onclick="location.href='index.html'">🌐 &nbsp;Open the web app</button>
+<button class="active" aria-current="page">📋 &nbsp;Concept note</button>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div id="view-notes" class="view active">
+<h2 style="font-family:'Bricolage Grotesque';font-size:36px;margin:6px 0 4px">Concept notes — from the deck</h2><p class="small">BYABEREYEHE by Datanomics Technologies Ltd, Kigali. Phase I: research & design (current).</p>
+<div class="note-grid" style="margin-top:16px">
+<div class="panel"><h4>The problem</h4><p class="small" style="color:var(--muted);font-size:14px;line-height:1.6">Kigali's nights are busy, but information is scattered across Instagram, WhatsApp groups and word of mouth. Small venues have no steady channel for weekly schedules and specials. There's no filtering by place, budget, time or taste — and no easy, trusted way to get a driver for your own car after a night out. BYABEREYEHE fixes both halves of the night.</p></div>
+<div class="panel"><h4>The journey — 5 steps</h4><ol style="line-height:1.9;margin:6px 0;padding-left:20px"><li><b>Discover</b> — map, category, time, budget</li><li><b>Plan</b> — save, invite, vote</li><li><b>Book</b> — table / QR ticket, mobile money</li><li><b>Enjoy</b> — reminders, directions, share</li><li><b>Ride Me Home</b> — verified driver in your car</li></ol></div>
+<div class="panel"><h4>Modules & phases</h4><p class="small" style="font-size:14px;line-height:1.7;color:var(--muted)"><b style="color:var(--text)">Phase II:</b> Events discovery · Venue dashboard · Maps & location · Admin console<br><b style="color:var(--text)">Phase III:</b> Ride Me Home<br><b style="color:var(--text)">Phase IV:</b> Recommendations · Social & groups · Tickets & tables</p></div>
+<div class="panel"><h4>Seven roles, one access model</h4><p class="small" style="font-size:14px;line-height:1.7;color:var(--muted)">General user · Business owner · Event organizer · Night driver · Private cab provider · System admin · Super admin — each with its own interface. Role checks live in the API, not just the UI. Try the role switcher in the Web app view.</p></div>
+<div class="panel"><h4>Architecture & stack</h4><p class="small" style="font-size:14px;line-height:1.7;color:var(--muted)"><b style="color:var(--text)">Frontend:</b> Next.js + PWA, Flutter later · <b style="color:var(--text)">Backend:</b> Node.js / NestJS, REST + Socket.IO · <b style="color:var(--text)">Data:</b> PostgreSQL + PostGIS · <b style="color:var(--text)">Integrations:</b> Maps API, MTN MoMo, Airtel Money, SMS / push. TypeScript end to end. Key challenges: geo queries at speed, recurring schedules, real-time dispatch, mobile-money callbacks, trust & safety.</p></div>
+<div class="panel"><h4>Map data & attribution</h4><p class="small" style="font-size:14px;line-height:1.7;color:var(--muted)">The Map view uses real tile APIs. <b style="color:var(--text)">Default map © OpenStreetMap contributors</b> (tile.openstreetmap.org). <b style="color:var(--text)">Satellite © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community</b> (Esri World Imagery, with Esri reference labels overlaid). Venue pins are approximate, area-level locations for the mockup — not precise addresses. Transit, traffic, walk and biking layers are mock/demo overlays, not live data, and Street View is an illustrative mock preview.</p></div>
+<div class="panel"><h4>Roadmap & revenue</h4><p class="small" style="font-size:14px;line-height:1.7;color:var(--muted)"><b style="color:var(--text)">Roadmap:</b> I Research & design → II Core web / PWA → III Ride Me Home pilot → IV Mobile & advanced → V Expansion to Musanze, Rubavu, Huye, Rusizi.<br><b style="color:var(--text)">Revenue:</b> Free to list. Sponsored events, premium profiles, ride commissions, ticketing fees, ads, reservations, corporate packages.</p></div>
+<div class="panel"><h4>Seasonal themes — Normal / Festive</h4><p class="small" style="font-size:14px;line-height:1.7;color:var(--muted)">Use the <b style="color:var(--text)">Normal / 🎄 Festive</b> switch at the top (and inside the phone) to change the season without changing where anything is. Seasonal themes — December / New Year, Kwita Izina, Umuganura, match days — can switch automatically by date, then return to Normal, so navigation never changes.</p><div class="season-switch" role="group" aria-label="Choose Normal or Festive season theme in notes" style="margin-top:10px"><button data-season-btn="normal" onclick="setSeason('normal')">Normal</button><button data-season-btn="festive" class="active" onclick="setSeason('festive')">🎄 Festive</button></div></div>
+</div>
+
+<div class="imigongo" aria-hidden="true" style="margin-top:26px"></div><h3 style="font-family:'Bricolage Grotesque';font-size:28px;margin:16px 0 6px">Pick our logo — vote</h3><p class="small">Scorecard totals from the deck are shown. Pick a 1st and 2nd choice — your vote is kept only on this page.</p>
+<div class="logo-grid" id="logoGrid"></div>
+<div class="panel" style="margin-top:14px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" class="logo-vote-cols"><div><h4>Your 1st choice</h4><div id="voteFirst" style="display:grid;gap:8px"></div></div><div><h4>Your 2nd choice</h4><div id="voteSecond" style="display:grid;gap:8px"></div></div></div><button class="btn btn-amber" style="margin-top:14px" onclick="submitLogoVote()">Submit vote (in-page only)</button><p id="logoVoteOut" class="small" style="margin-top:10px"></p></div>
+</div>
+
+<div class="imigongo" aria-hidden="true" style="margin-top:26px"></div><footer style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px"><p class="small">BYABEREYEHE · Datanomics Technologies Ltd · Kigali — clickable concept mockup. All bookings, payments, votes and ride matches on this page are mock interactions for demonstration. Event prices and times are as listed on the linked Facebook / Instagram sources on 16 Dec 2026.</p></footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+var LOGOS=[
+{n:"Pin & Spark",score:10,visual:"📍✨",desc:"A map pin with a sparkle — the place where the show is. Clear at any size, but pins are common."},
+{n:"The Question",score:13,visual:"?",desc:"A question mark whose dot is a location pin — “Where's the party?” Turns the name into a picture.",best:true},
+{n:"The b Moon",score:10,visual:"🌙 b",desc:"A lowercase b whose bowl is a full moon over Kigali's skyline. Strong nightlife mood."},
+{n:"Spotlights",score:10,visual:"🔦🔦",desc:"Two stage spotlights crossing on one spot — the show is here. Bold and energetic."},
+{n:"Beat Pin",score:9,visual:"📊📍",desc:"Equaliser bars topped by a location pin — music and place in one mark. Most detailed of the five."}
+];
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+var seasonMode='festive';
+function renderRails(){}
+function applySeason(){var normal=(seasonMode==='normal');document.documentElement.setAttribute('data-season',seasonMode);document.querySelectorAll('[data-season-btn]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-season-btn')===seasonMode)});var sm=document.getElementById('seasonBtnM');if(sm)sm.textContent=normal?'Normal':'🎄 Festive';var pill=document.getElementById('heroPill');if(pill)pill.textContent=normal?'Muraho, Kigali! · Real listings below':'Muraho, Kigali! · December 2026 · Real listings below';var hh=document.getElementById('heroHeading');if(hh)hh.innerHTML=normal?'Muraho, Kigali!<br><span>Byabereyehe? — Where\'s it happening tonight?</span>':'Byabereyehe?<br><span>Where\'s the party tonight?</span>';var wh=document.getElementById('weekendHead');if(wh)wh.textContent=normal?'Weekend plans':'This weekend';var ws=document.getElementById('weekendSub');if(ws)ws.textContent=normal?'Fri 18 – Sat 19 Dec · Parties, throwbacks & live music':'Fri 18 – Sat 19 Dec · Parties, throwbacks & a December calendar';var sh=document.getElementById('seasonHead');if(sh)sh.textContent=normal?'Trending this week':'Christmas in Kigali';var ss=document.getElementById('seasonSub');if(ss)ss.textContent=normal?'Weekend plans · Pili Pili, Park 25, Atelier du Vin, Azzurri & Atmosfera':'Noheli i Kigali · 24 – 27 Dec at ONOMO & beyond';var ml=document.getElementById('mSeasonLabel');if(ml)ml.textContent=normal?'Normal · Everyday Kigali':'🎄 Festive · December in Kigali';var mh=document.getElementById('mHeroLine');if(mh)mh.textContent=normal?"Muraho, Kigali! Byabereyehe? — Where's it happening tonight?":"Byabereyehe? Where's the party tonight?";renderRails()}
+function setSeason(s){seasonMode=s;try{localStorage.setItem('byabereyehe-season',s)}catch(e){}applySeason()}
+function toggleSeason(){setSeason(seasonMode==='festive'?'normal':'festive');toast(seasonMode==='festive'?'🎄 Festive season — December look':'Normal season — everyday Kigali')}
+function renderLogos(){document.getElementById('logoGrid').innerHTML=LOGOS.map(function(l,i){return '<div class="logo-card"><div class="logo-visual" style="'+(i===1?'color:var(--amber);font-family:Bricolage Grotesque;font-weight:800':'')+'">'+l.visual+'</div><b>'+(i+1)+'. '+l.n+'</b>'+(l.best?'<div><span class="badge badge-cat" style="margin-top:6px">Top score in deck</span></div>':'')+'<div style="font-size:28px;font-weight:800;color:var(--amber2);margin:8px 0">'+l.score+'<span style="font-size:13px;color:var(--muted)"> / 15</span></div><p class="small">'+l.desc+'</p></div>'}).join('');document.getElementById('voteFirst').innerHTML=LOGOS.map(function(l,i){return '<label class="radio"><input type="radio" name="first" value="'+l.n+'"> '+(i+1)+'. '+l.n+'</label>'}).join('');document.getElementById('voteSecond').innerHTML=LOGOS.map(function(l,i){return '<label class="radio"><input type="radio" name="second" value="'+l.n+'"> '+(i+1)+'. '+l.n+'</label>'}).join('')}
+function submitLogoVote(){var f=document.querySelector('input[name=first]:checked');var s=document.querySelector('input[name=second]:checked');if(!f||!s){toast("Pick both a 1st and a 2nd choice");return}if(f.value===s.value){toast("1st and 2nd choice must be different");return}document.getElementById('logoVoteOut').innerHTML='✓ <b style="color:var(--text)">Your vote (this page only):</b> 1st — '+f.value+' · 2nd — '+s.value+'. Thanks! The deck\'s current leader is The Question (13/15), which is why the header uses the amber “?” mark.';toast("Logo vote saved on this page")}
+var themeMode='dark';
+function setTheme(t){themeMode=t;document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('byabereyehe-theme',t)}catch(e){}var L=document.getElementById('thLight'),D=document.getElementById('thDark');if(L)L.classList.toggle('active',t==='light');if(D)D.classList.toggle('active',t==='dark');var M=document.getElementById('themeBtnM');if(M)M.textContent=(t==='dark'?'🌙 Dark':'☀️ Light')}
+function toggleTheme(){setTheme(themeMode==='dark'?'light':'dark');toast(themeMode==='dark'?'🌙 Dark mode — Kigali night':'☀️ Light mode — Kigali daylight')}
+(function(){var sv=null;try{sv=localStorage.getItem('byabereyehe-theme')}catch(e){}if(sv==='light'||sv==='dark')setTheme(sv);else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)setTheme('light');else setTheme('dark')})();
+(function(){var sv=null;try{sv=localStorage.getItem('byabereyehe-season')}catch(e){}seasonMode=(sv==='normal'||sv==='festive')?sv:'festive'})();applySeason();
+renderLogos();
+</script>
+</body>
+</html>
