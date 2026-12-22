@@ -1,31 +1,46 @@
 /**
- * Page bootstrap shared by every page:
- *   1. render header and footer
- *   2. check the current role may open this page
- * Usage in a page module:
- *   import { initPage } from '../app.js';
- *   if (initPage('events')) { ...page code... }
+ * Page bootstrap.
+ *
+ * Public pages:   import { initPage } from '../app.js';  if (initPage('events')) { ... }
+ * Role pages:     use initShell() from components/dashboard-shell.js instead.
+ *
+ * Both run guardRoute(): a visitor who can't open the page is sent to sign in
+ * (guests) or to their own dashboard (signed-in users), with a message.
  */
 import { ROUTES, url } from './core/router.js';
-import { canAccess, rolesFor } from './core/access.js';
-import { getRole } from './core/preferences.js';
-import { html, render } from './core/dom.js';
+import { canAccess, rolesWith, homeRoute, ROLES } from './core/access.js';
+import { setFlash, consumeFlash } from './core/flash.js';
+import { currentUser } from './services/auth.js';
 import { renderHeader } from './components/header.js';
 import { renderFooter } from './components/footer.js';
-import { emptyState } from './components/empty-state.js';
+import { toast } from './components/toast.js';
+
+export function guardRoute(name) {
+  const route = ROUTES[name];
+  if (!route) return true;
+  const user = currentUser();
+  if (canAccess(route.access, user)) return true;
+
+  if (!user) {
+    setFlash(`Sign in to open ${route.title}.`);
+    window.location.replace(url('login', { next: window.location.pathname + window.location.search }));
+  } else {
+    const who = rolesWith(route.access).join(', ') || 'another role';
+    setFlash(`That page is for ${who}. You're signed in as ${ROLES[user.role].label}.`);
+    window.location.replace(url(homeRoute(user.role)));
+  }
+  return false;
+}
+
+export function showFlash() {
+  const message = consumeFlash();
+  if (message) setTimeout(() => toast(message, 4200), 150);
+}
 
 export function initPage(name) {
+  if (!guardRoute(name)) return false;
   renderHeader(name);
   renderFooter();
-
-  const route = ROUTES[name];
-  if (route && !canAccess(route.access, getRole())) {
-    render(document.getElementById('main'), emptyState({
-      title: `🔒 ${route.title} is for ${rolesFor(route.access).join(', ')}`,
-      text: 'Your current role can\'t open this page. While sign-in is in development, use the Role switcher at the top to preview it.',
-      action: html`<a class="btn btn-amber" href="${url('home')}">Back to Discover</a>`,
-    }));
-    return false;
-  }
+  showFlash();
   return true;
 }

@@ -69,7 +69,7 @@
 .filter-grid label{display:block}
 .filter-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
 @media(max-width:800px){.filter-grid{grid-template-columns:1fr 1fr}.filter-grid .span-2{grid-column:span 2}}
-.field,.filters input[type=search],.filters select,.form input,.form select,.form textarea{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;min-height:50px}
+.field,.filters input[type=search],.filters select,.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;min-height:50px}
 .form{display:grid;gap:12px}
 .form label{font-size:13px;font-weight:700;color:var(--muted);display:grid;gap:6px}
 .check{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);margin-top:12px}

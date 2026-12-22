@@ -57,7 +57,7 @@ function renderTrip() {
         <button type="button" class="btn btn-danger btn-sm" data-action="sos">🚨 SOS</button>
         <button type="button" class="btn btn-amber btn-sm" data-action="complete">Arrived home</button>
       </div>`}
-    <p class="small mt-1">Trip ${trip.id}${APP.env === 'development' ? ' · development: no real driver is dispatched' : ''}</p>`);
+    <p class="small mt-1">Trip ${trip.id}${APP.env === 'development' ? ' · demo — no real driver is dispatched' : ''}</p>`);
 }
 
 async function onRequest(f) {
@@ -94,7 +94,7 @@ async function main() {
     },
     sos() {
       if (window.confirm('Send an SOS alert to your trusted contacts and BYABEREYEHE operations?')) {
-        toast(APP.env === 'development' ? 'SOS triggered (development: no alert sent)' : 'SOS sent — help is on the way');
+        toast(APP.env === 'development' ? 'SOS triggered (demo — no alert sent)' : 'SOS sent — help is on the way');
       }
     },
     complete() { updateTrip({ status: 'completed' }); renderTrip(); },

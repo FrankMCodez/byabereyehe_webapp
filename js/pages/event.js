@@ -101,7 +101,7 @@ async function onBook(formEl) {
     render(out, html`
       <div class="success">
         <b>✓ Booking requested</b>
-        <p class="small">${booking.type} · ${booking.payment} prompt to 0${booking.phone}${APP.env === 'development' ? ' (development: no payment is taken)' : ''}.</p>
+        <p class="small">${booking.type} · ${booking.payment} prompt to 0${booking.phone}${APP.env === 'development' ? ' (demo — no payment is taken)' : ''}.</p>
         ${bookingCode(booking.reference)}
         <a class="btn btn-outline btn-sm mt-1" href="${url('bookings')}">View my bookings →</a>
       </div>`);

@@ -18,7 +18,8 @@ See `README.md` for the full tree and the page list. In short:
 
 - `index.html` and `pages/*.html`: one HTML file per page. Each loads `css/main.css`, `js/theme-init.js` and its own module in `js/pages/`.
 - `css/`: `tokens` → `base` → `layout` → `components` → `seasons` (imported by `main.css`); `map.css` only on the map page.
-- `js/core/`: helpers (DOM templating, router, access, preferences, storage, formatting, sharing).
+- `js/core/`: helpers (DOM templating, router, access/permissions, preferences, storage, formatting, sharing, flash).
+- `pages/<role>/`: role areas inside the dashboard shell (`js/components/dashboard-shell.js`, styles in `css/dashboard.css`).
 - `js/data/`: seed data. `js/services/`: the only layer that reads data or storage. `js/components/`: shared UI. `js/pages/`: one script per page.
 - `docs/concept-note.html`: the project concept note (not part of the app).
 
@@ -30,8 +31,12 @@ See `README.md` for the full tree and the page list. In short:
 - **Render with `html`…``** (auto-escaped). Use `raw()` only for markup written in this repo, never for user or API data.
 - **No inline `onclick`.** Use `data-action` + `onAction()` delegation.
 - **Accessibility:** real `<button>`/`<a>`, labelled form fields, `aria-pressed` on toggles, `aria-live` for updates, visible focus, 44px+ touch targets.
-- **Access levels:** `public`, `partner` (business owners, event organizers, super admins), `admin` (system admins, super admins). Until sign-in exists, the header's development role switcher sets the role. The server must enforce this once the backend exists.
-- **Honest UI:** while `APP.env` is `'development'`, payments and dispatch are simulated and the banner says so. Don't present simulated results as real.
+- **Roles and access:** seven roles (`user`, `business`, `organizer`, `driver`, `provider`, `admin`, `superadmin`). Each route's `access` is `public`, `signed-in` or a capability; `js/core/access.js` maps roles to capabilities (the Super Admin can edit the matrix). Demo sign-in lives in `js/services/auth.js`; "Switch role (demo)" signs in as that role's demo account. The server must enforce access once the backend exists.
+- **Role areas:** `pages/<role>/<screen>.html` + `js/pages/<role>-<screen>.js`, registered via `ROLE_SCREENS` / `ROLE_NAV` in `js/core/router.js`, rendered inside `initShell()`. Shared logic goes in `js/pages/shared/`.
+- **Cross-role actions** go through services that notify the affected role (`services/notifications.js`), log admin actions (`services/audit.js`) and use the shared approvals queue (`services/approvals.js`).
+- **Forms:** build fields with `components/form-field.js`, validate with `validateForm()` (inline errors), confirm destructive actions with `confirmAction()` from `components/modal.js`, and toast every save.
+- **No inline styles in new code;** use `css/dashboard.css` and existing tokens.
+- **Honest UI:** sign-in, bookings, payments, ride matching and approvals are demo interactions; the banner and `Demo` tags say so. Seed data other than the sourced event listings is marked demo. Never invent real events, prices, ratings or people.
 - **Data:** event listings were checked on 16 Dec 2026 against their Facebook/Instagram sources and link to them. Venue positions are approximate. Map overlays are sample data.
 - **Never commit secrets:** `.env` files, keys, keystores and tokens are ignored on purpose.
 - **Commit messages** say what changed and why. They become the change log entries below.
@@ -58,6 +63,90 @@ git config core.hooksPath .githooks
 Each person who clones the repository runs this command once. Git doesn't switch hooks on by itself, for security reasons.
 
 <!-- CHANGELOG:START -->
+
+### 2026-12-22 18:18 · Frank Shimirwa Muyoboke · `feature/role-dashboards`
+Role dashboards step 1: demo auth, role shell and shared components
+
+- Modified: `README.md`
+- Modified: `css/components.css`
+- Added: `css/dashboard.css`
+- Modified: `css/main.css`
+- Modified: `js/app.js`
+- Added: `js/components/dashboard-shell.js`
+- Added: `js/components/data-table.js`
+- Added: `js/components/form-field.js`
+- Modified: `js/components/header.js`
+- Added: `js/components/modal.js`
+- Added: `js/components/notification-list.js`
+- Added: `js/components/role-switcher.js`
+- Added: `js/components/stat-card.js`
+- Added: `js/components/status-pill.js`
+- Modified: `js/core/access.js`
+- Added: `js/core/flash.js`
+- Modified: `js/core/format.js`
+- Modified: `js/core/preferences.js`
+- Modified: `js/core/router.js`
+- Added: `js/data/users.js`
+- Added: `js/pages/admin-dashboard.js`
+- Added: `js/pages/admin-profile.js`
+- Added: `js/pages/admin-settings.js`
+- Deleted: `js/pages/admin.js`
+- Added: `js/pages/business-dashboard.js`
+- Added: `js/pages/business-profile.js`
+- Added: `js/pages/business-settings.js`
+- Deleted: `js/pages/business.js`
+- Added: `js/pages/driver-dashboard.js`
+- Added: `js/pages/driver-profile.js`
+- Added: `js/pages/driver-settings.js`
+- Modified: `js/pages/event.js`
+- Added: `js/pages/login.js`
+- Added: `js/pages/organizer-dashboard.js`
+- Added: `js/pages/organizer-profile.js`
+- Added: `js/pages/organizer-settings.js`
+- Added: `js/pages/provider-dashboard.js`
+- Added: `js/pages/provider-profile.js`
+- Added: `js/pages/provider-settings.js`
+- Modified: `js/pages/ride.js`
+- Added: `js/pages/shared/profile-page.js`
+- Added: `js/pages/shared/role-home.js`
+- Added: `js/pages/shared/settings-page.js`
+- Added: `js/pages/superadmin-dashboard.js`
+- Added: `js/pages/superadmin-profile.js`
+- Added: `js/pages/superadmin-settings.js`
+- Added: `js/pages/user-dashboard.js`
+- Added: `js/pages/user-profile.js`
+- Added: `js/pages/user-settings.js`
+- Added: `js/services/approvals.js`
+- Added: `js/services/audit.js`
+- Added: `js/services/auth.js`
+- Added: `js/services/notifications.js`
+- Added: `js/services/payouts.js`
+- Added: `js/services/settings.js`
+- Added: `js/services/users.js`
+- Modified: `pages/admin.html`
+- Added: `pages/admin/dashboard.html`
+- Added: `pages/admin/profile.html`
+- Added: `pages/admin/settings.html`
+- Modified: `pages/business.html`
+- Added: `pages/business/dashboard.html`
+- Added: `pages/business/profile.html`
+- Added: `pages/business/settings.html`
+- Added: `pages/driver/dashboard.html`
+- Added: `pages/driver/profile.html`
+- Added: `pages/driver/settings.html`
+- Added: `pages/login.html`
+- Added: `pages/organizer/dashboard.html`
+- Added: `pages/organizer/profile.html`
+- Added: `pages/organizer/settings.html`
+- Added: `pages/provider/dashboard.html`
+- Added: `pages/provider/profile.html`
+- Added: `pages/provider/settings.html`
+- Added: `pages/superadmin/dashboard.html`
+- Added: `pages/superadmin/profile.html`
+- Added: `pages/superadmin/settings.html`
+- Added: `pages/user/dashboard.html`
+- Added: `pages/user/profile.html`
+- Added: `pages/user/settings.html`
 
 ### 2026-12-22 19:20 · Frank Shimirwa Muyoboke · `develop`
 Restructure into a multi-page web app

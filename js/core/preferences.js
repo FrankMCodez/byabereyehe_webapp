@@ -1,12 +1,12 @@
 /**
- * User preferences: colour theme, season look and (in development) the role.
- * Applies them to <html data-theme data-season> and notifies listeners.
+ * Display preferences: colour theme and season look.
+ * Applied to <html data-theme data-season> instantly (no re-render, so open
+ * forms keep their input). Roles live in services/auth.js.
  */
 import { storage } from './storage.js';
-import { ROLES, DEFAULT_ROLE } from './access.js';
 
-const THEMES = ['light', 'dark'];
-const SEASONS = ['normal', 'festive'];
+export const THEMES = Object.freeze(['light', 'dark']);
+export const SEASONS = Object.freeze(['normal', 'festive']);
 
 export function getTheme() {
   const saved = storage.get('theme');
@@ -30,15 +30,4 @@ export function setSeason(season) {
   storage.set('season', season);
   document.documentElement.setAttribute('data-season', season);
   window.dispatchEvent(new CustomEvent('app:preferences', { detail: { season } }));
-}
-
-export function getRole() {
-  const saved = storage.get('role');
-  return ROLES.includes(saved) ? saved : DEFAULT_ROLE;
-}
-
-export function setRole(role) {
-  if (!ROLES.includes(role)) return;
-  storage.set('role', role);
-  window.dispatchEvent(new CustomEvent('app:preferences', { detail: { role } }));
 }
