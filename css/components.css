@@ -1,0 +1,111 @@
+/* Components: buttons, pills, badges, chips, cards, panels, forms, hero,
+   detail blocks, empty states, KPIs, bars, tables, QR, stars, toast */
+
+/* ----- Buttons ----- */
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-amber{background:linear-gradient(135deg,var(--gold),var(--amber));color:#1a1200}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--outline)}
+.btn-dark{background:#17130c;color:#fff8ec;border:1px solid var(--line)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{min-height:40px;padding:8px 14px;font-size:14px}
+.btn-block{width:100%}
+.icon-btn{width:48px;min-height:48px;flex:0 0 48px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font-size:18px;display:inline-grid;place-items:center}
+.icon-btn.saved,.icon-btn[aria-pressed="true"]{background:var(--amber);color:#111}
+
+/* ----- Pills, badges, chips ----- */
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pill-bg);border:1px solid var(--pill-line);color:var(--text);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.badge{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.badge-fb{background:#1877f2;color:#fff}
+.badge-ig{background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);color:#fff}
+.badge-cat{background:var(--amber-dim);color:var(--amber2);border:1px solid var(--amber-border)}
+.badge-muted{background:var(--input);color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--input);color:var(--muted);padding:9px 13px;border-radius:999px;font-weight:700;font-size:13px;min-height:40px}
+.chip.active,.chip[aria-pressed="true"]{background:var(--amber);color:#111;border-color:var(--amber)}
+
+/* ----- Hero (home) ----- */
+.hero{background:var(--hero-bg);border:1px solid var(--amber-border);border-radius:24px;padding:36px 22px;overflow:hidden;position:relative;transition:background .25s ease,border-color .25s ease}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:12px;background-image:var(--imigongo);background-repeat:repeat-x;background-size:auto 100%}
+.hero::before{top:0}.hero::after{bottom:0}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:.98;margin:8px 0 10px}
+.hero h1 span{color:var(--amber2)}
+.hero p{color:var(--hero-p);max-width:620px;line-height:1.6;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tonight-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:620px){.tonight-row{grid-template-columns:1fr}.hero{padding:28px 16px}}
+.tonight-card{text-align:left;background:var(--pill-bg);border:1px solid var(--amber-border);color:var(--text);border-radius:14px;padding:12px 14px;display:grid;gap:2px;min-height:56px;font-size:15px;text-decoration:none}
+.tonight-card span{color:var(--muted);font-size:13px;font-weight:600}
+
+/* ----- Cards ----- */
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .1s ease,background .25s ease,border-color .25s ease}
+.card::before{content:"";height:4px;background:linear-gradient(90deg,var(--sky),var(--gold),var(--rwgreen));flex-shrink:0}
+.card:active{transform:scale(.99)}
+.card.is-past{opacity:.7}
+.card-top{padding:16px 16px 0}
+.card h3{font-family:Manrope,system-ui,sans-serif;font-size:19px;line-height:1.2;margin:10px 0 6px;font-weight:800}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:0}   /* whole card is clickable */
+.card-actions{position:relative;z-index:1;display:flex;gap:8px;padding:14px 16px 16px;margin-top:auto}
+.card-actions .btn{flex:1}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.5}
+.price{font-weight:800;color:var(--amber2);margin-top:8px}
+
+/* ----- Panels, detail blocks ----- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;transition:background .25s ease,border-color .25s ease}
+.panel h2,.panel h3{font-family:Manrope,system-ui,sans-serif;margin:0 0 10px;font-size:16px}
+.detail{background:var(--panel2);border:1px solid var(--amber-border);border-radius:22px;padding:22px}
+.detail h1{font-size:clamp(26px,4vw,34px);margin:6px 0}
+@media(max-width:700px){.detail{padding:16px}}
+.promo-strip{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--amber-dim);border:1px solid var(--amber-border);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+.kin{color:var(--amber2);font-weight:800;margin:2px 0 8px}
+.notice{background:var(--input);border:1px dashed var(--amber-border);border-radius:12px;padding:12px 14px}
+.success{background:var(--input);border:1px solid var(--green);border-radius:14px;padding:14px;margin-top:6px}
+.success b{color:var(--green)}
+
+/* ----- Filters and forms ----- */
+.filters{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
+.filter-grid label{display:block}
+.filter-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+@media(max-width:800px){.filter-grid{grid-template-columns:1fr 1fr}.filter-grid .span-2{grid-column:span 2}}
+.field,.filters input[type=search],.filters select,.form input,.form select,.form textarea{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;min-height:50px}
+.form{display:grid;gap:12px}
+.form label{font-size:13px;font-weight:700;color:var(--muted);display:grid;gap:6px}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);margin-top:12px}
+
+/* ----- Lists and rows ----- */
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+
+/* ----- Empty and access states ----- */
+.empty-state{grid-column:1/-1;background:var(--panel);border:1px dashed var(--amber-border);border-radius:18px;padding:26px;text-align:center;display:grid;gap:8px;justify-items:center}
+.empty-state p{color:var(--muted);margin:0;line-height:1.5;max-width:520px}
+
+/* ----- Dashboards ----- */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,1fr)}}
+.kpi div{background:var(--input);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{font-size:22px;display:block}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.bar-row>span:first-child{width:34px}
+.bar{flex:1;height:10px;background:var(--bar-bg);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rwgreen),var(--gold))}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table td,.table th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+
+/* ----- Booking code, rating ----- */
+.qr{width:150px;height:150px;background:#fff;padding:10px;border-radius:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.qr i{background:#111;display:block}
+.qr i.off{background:transparent}
+.qr i.accent{background:var(--amber)}
+.stars{display:flex}
+.stars button{background:none;border:0;font-size:28px;color:var(--muted2);padding:4px;min-height:44px;min-width:44px}
+.stars button.on{color:var(--amber)}
+
+/* ----- Driver card ----- */
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--amber);color:#111;display:grid;place-items:center;font-weight:800;font-size:20px;flex-shrink:0}
+
+/* ----- Toast ----- */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:24px;background:#fff;color:#111;padding:13px 16px;border-radius:999px;font-weight:800;z-index:100;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}

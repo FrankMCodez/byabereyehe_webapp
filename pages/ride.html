@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-season="festive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Book a verified night driver for your own car, or a private cab.">
+  <title>Ride Me Home · BYABEREYEHE</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/theme-init.js"></script>
+  <script type="module" src="../js/pages/ride.js"></script>
+</head>
+<body data-page="ride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main" class="wrap">
+    <div class="two-col">
+      <section aria-labelledby="ride-title">
+        <div class="page-head">
+          <h1 id="ride-title">Ride Me Home</h1>
+          <p class="kin">Subira mu rugo neza · Get home safe</p>
+          <p>A verified driver drives <b class="text-strong">you home in your own car</b> — or choose a private cab. ID verified, licence checked, insured, with SOS and live trip sharing.</p>
+        </div>
+        <form class="panel form" id="ride-form" novalidate>
+          <label>Ride type<select name="type"></select></label>
+          <label>Pickup<input name="from" autocomplete="off" placeholder="e.g. Paddock Lounge, Kigali" required></label>
+          <label>Destination<input name="to" autocomplete="street-address" placeholder="e.g. Kicukiro, Kigali" required></label>
+          <label>Your car (for a night driver)<input name="car" placeholder="e.g. Toyota RAV4 · RAE 123A"></label>
+          <div class="row" id="safety"></div>
+          <div class="notice">
+            <span class="small">Estimated fare</span>
+            <div id="fare" style="font-size:26px;font-weight:800;color:var(--amber2)" aria-live="polite"></div>
+            <span class="small">Night rate. Your driver confirms the final fare before the trip starts.</span>
+          </div>
+          <p class="small" id="ride-error" role="alert" style="color:var(--red);font-weight:800"></p>
+          <button class="btn btn-amber" type="submit">Find my verified driver →</button>
+        </form>
+      </section>
+      <aside class="panel" id="trip-card" aria-live="polite" aria-label="Your trip"></aside>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer wrap"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">BYABEREYEHE needs JavaScript turned on.</p></noscript>
+</body>
+</html>

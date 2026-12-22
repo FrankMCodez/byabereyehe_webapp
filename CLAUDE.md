@@ -1,52 +1,49 @@
-# CLAUDE.md — Byabereyehe Webapp
+# CLAUDE.md — Byabereyehe Web App
 
 Project notes for Claude and the team, plus a change log that updates itself on every commit.
 
 ## What this is
 
-A clickable web app mockup for **BYABEREYEHE** ("Where's the party?"), a DATANOMICS TECHNOLOGIES Ltd product: discover events and venues in Kigali, plan outings, book tables or tickets, and get home safely with **Ride Me Home** (verified night drivers, *Abasare*).
+**BYABEREYEHE** ("Where's the party?") is a DATANOMICS TECHNOLOGIES Ltd web app for Kigali: discover events and venues, book tickets or tables, plan with friends, and get home safely with **Ride Me Home** (verified night drivers, *Abasare*).
 
-Tagline: *Discover Kigali. Experience More. Get Home Safe.*
+- Repository: https://github.com/FrankMCodez/byabereyehe_webapp. Work on `main`.
+- Live site: https://frankmcodez.github.io/byabereyehe_webapp/ (GitHub Pages, from `main`).
+- Status: **in development**. Web app only; the mobile app comes later.
+- Stack today: plain HTML, CSS and JavaScript ES modules, no build step, no frameworks.
+- Target stack: Node.js / NestJS API, PostgreSQL + PostGIS, MoMo / Airtel payments, then Next.js (PWA) front end.
 
-Repository: https://github.com/FrankMCodez/byabereyehe_webapp. Work on the `main` branch.
+## Structure
 
-## Files
+See `README.md` for the full tree and the page list. In short:
 
-| Path | Purpose |
-| --- | --- |
-| `index.html` | The whole mockup: HTML, CSS and JavaScript in one file, no build step |
-| `concept-note.html` | The concept note as its own page (problem, journey, roles, stack, roadmap, logo vote), linked from the app's Concept note button |
-| `README.md` | Overview, how to run, next development steps |
-| `SETUP-VSCODE-GITHUB.md` | Opening in VS Code and pushing to GitHub |
-| `CLAUDE.md` | This file: project notes and the automatic change log |
-| `.githooks/post-commit` | Script that writes the change log below after each commit |
-| `.gitattributes` | Keeps hook scripts in Unix line endings so they run on every OS |
-| `.gitignore` | Keeps secrets, dependencies and Android build files out of Git |
-
-## Run locally
-
-Open `index.html` in a browser, or use VS Code's Live Server, or run:
-
-```sh
-python -m http.server 8000
-```
-
-Map tiles, Leaflet and fonts load online, so the map needs internet.
+- `index.html` and `pages/*.html`: one HTML file per page. Each loads `css/main.css`, `js/theme-init.js` and its own module in `js/pages/`.
+- `css/`: `tokens` → `base` → `layout` → `components` → `seasons` (imported by `main.css`); `map.css` only on the map page.
+- `js/core/`: helpers (DOM templating, router, access, preferences, storage, formatting, sharing).
+- `js/data/`: seed data. `js/services/`: the only layer that reads data or storage. `js/components/`: shared UI. `js/pages/`: one script per page.
+- `docs/concept-note.html`: the project concept note (not part of the app).
 
 ## Working rules
 
-- Bookings, payments and rides are demo interactions only. Nothing is really booked or paid.
-- Event listings are sample December 2026 data; each links to its source.
-- Never commit secrets: `.env` files, keys, keystores and tokens are ignored on purpose.
-- Write commit messages that say what changed and why. They become the change log entries.
-- Target stack, from the concept deck: Next.js + PWA front end, Node.js/NestJS API, PostgreSQL + PostGIS, MoMo/Airtel payments.
+- **One page = one HTML file + one script** in `js/pages/`. Register every page in `ROUTES` (`js/core/router.js`) with its `access` and `nav` group.
+- **Build links with `url()`**, never hard-coded paths in scripts. Read query parameters with `param()`.
+- **Pages never import from `js/data/` or touch storage.** Go through `js/services/`. Keep service functions `async` so they can become API calls without changing the pages.
+- **Render with `html`…``** (auto-escaped). Use `raw()` only for markup written in this repo, never for user or API data.
+- **No inline `onclick`.** Use `data-action` + `onAction()` delegation.
+- **Accessibility:** real `<button>`/`<a>`, labelled form fields, `aria-pressed` on toggles, `aria-live` for updates, visible focus, 44px+ touch targets.
+- **Access levels:** `public`, `partner` (business owners, event organizers, super admins), `admin` (system admins, super admins). Until sign-in exists, the header's development role switcher sets the role. The server must enforce this once the backend exists.
+- **Honest UI:** while `APP.env` is `'development'`, payments and dispatch are simulated and the banner says so. Don't present simulated results as real.
+- **Data:** event listings were checked on 16 Dec 2026 against their Facebook/Instagram sources and link to them. Venue positions are approximate. Map overlays are sample data.
+- **Never commit secrets:** `.env` files, keys, keystores and tokens are ignored on purpose.
+- **Commit messages** say what changed and why. They become the change log entries below.
+- Test locally through a web server (Live Server or `python -m http.server`), not by opening files directly.
 
 ## Next steps
 
-1. Split `index.html` into separate CSS and JS files, or move to Next.js.
-2. Replace the sample listings with real event data.
-3. Add real sign-in and the seven user roles.
-4. Wire up Ride Me Home dispatch, MoMo/Airtel payments and notifications.
+1. Backend API (NestJS + PostgreSQL/PostGIS). Replace `js/services/*` bodies with `fetch()` calls.
+2. Real sign-in; enforce roles on the server; remove the role switcher.
+3. MoMo / Airtel Money payments and real QR tickets.
+4. Ride Me Home dispatch (WebSockets), live trip sharing, SOS escalation.
+5. Move the front end to Next.js (PWA).
 
 ## Change log (automatic)
 
@@ -61,6 +58,78 @@ git config core.hooksPath .githooks
 Each person who clones the repository runs this command once. Git doesn't switch hooks on by itself, for security reasons.
 
 <!-- CHANGELOG:START -->
+
+### 2026-12-22 19:20 · Frank Shimirwa Muyoboke · `develop`
+Restructure into a multi-page web app
+
+- Added: `404.html`
+- Modified: `README.md`
+- Modified: `SETUP-VSCODE-GITHUB.md`
+- Added: `assets/favicon.svg`
+- Added: `css/base.css`
+- Added: `css/components.css`
+- Added: `css/layout.css`
+- Added: `css/main.css`
+- Added: `css/map.css`
+- Added: `css/seasons.css`
+- Added: `css/tokens.css`
+- Renamed: `concept-note.html → docs/concept-note.html`
+- Modified: `index.html`
+- Added: `js/app.js`
+- Added: `js/components/booking-code.js`
+- Added: `js/components/empty-state.js`
+- Added: `js/components/event-card.js`
+- Added: `js/components/footer.js`
+- Added: `js/components/header.js`
+- Added: `js/components/source-badge.js`
+- Added: `js/components/toast.js`
+- Added: `js/components/venue-card.js`
+- Added: `js/config.js`
+- Added: `js/core/access.js`
+- Added: `js/core/dom.js`
+- Added: `js/core/format.js`
+- Added: `js/core/preferences.js`
+- Added: `js/core/router.js`
+- Added: `js/core/share.js`
+- Added: `js/core/storage.js`
+- Added: `js/data/admin.js`
+- Added: `js/data/business.js`
+- Added: `js/data/categories.js`
+- Added: `js/data/events.js`
+- Added: `js/data/map-layers.js`
+- Added: `js/data/plan.js`
+- Added: `js/data/rides.js`
+- Added: `js/data/venues.js`
+- Added: `js/pages/admin.js`
+- Added: `js/pages/bookings.js`
+- Added: `js/pages/business.js`
+- Added: `js/pages/event.js`
+- Added: `js/pages/events.js`
+- Added: `js/pages/home.js`
+- Added: `js/pages/map.js`
+- Added: `js/pages/ride.js`
+- Added: `js/pages/saved.js`
+- Added: `js/pages/venue.js`
+- Added: `js/pages/venues.js`
+- Added: `js/services/admin.js`
+- Added: `js/services/bookings.js`
+- Added: `js/services/business.js`
+- Added: `js/services/events.js`
+- Added: `js/services/plan.js`
+- Added: `js/services/rides.js`
+- Added: `js/services/saved.js`
+- Added: `js/services/venues.js`
+- Added: `js/theme-init.js`
+- Added: `pages/admin.html`
+- Added: `pages/bookings.html`
+- Added: `pages/business.html`
+- Added: `pages/event.html`
+- Added: `pages/events.html`
+- Added: `pages/map.html`
+- Added: `pages/ride.html`
+- Added: `pages/saved.html`
+- Added: `pages/venue.html`
+- Added: `pages/venues.html`
 
 ### 2026-12-22 18:45 · Frank Shimirwa Muyoboke · `develop`
 Move concept note to its own page

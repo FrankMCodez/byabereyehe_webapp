@@ -1,0 +1,8 @@
+/* BYABEREYEHE web app — stylesheet entry point.
+   Order matters: tokens first, season overrides last.
+   map.css is loaded only by pages/map.html. */
+@import url("tokens.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("components.css");
+@import url("seasons.css");

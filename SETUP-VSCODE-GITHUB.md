@@ -1,76 +1,46 @@
-# Setup: VS Code + GitHub
+# Setup: VS Code, GitHub and GitHub Pages
 
-Goal: open this webapp in VS Code, run it locally, put it on GitHub
-under **FrankMCodez/byabereyehe-webapp**, and continue developing from there.
-The mobile/Android version stays aside for later.
+Repository: https://github.com/FrankMCodez/byabereyehe_webapp. Work on the `main` branch.
 
-## 1. Open in VS Code
-
-1. Unzip `byabereyehe-webapp.zip`.
-2. In VS Code: **File → Open Folder…** and select the unzipped
-   `byabereyehe-webapp` folder.
-3. VS Code will suggest the recommended extension (Live Server) —
-   install it.
-4. Right-click `index.html` → **Open with Live Server**.
-   The webapp opens in your browser and reloads as you edit.
-
-No Live Server? Use the VS Code terminal instead:
+## 1. Get the code
 
 ```sh
-python -m http.server 8000
-# visit http://localhost:8000
+git clone https://github.com/FrankMCodez/byabereyehe_webapp.git
+cd byabereyehe_webapp
+git config core.hooksPath .githooks   # once per clone: turns on the automatic change log
 ```
 
-## 2. Create the GitHub repository
+## 2. Run it locally
 
-1. Go to https://github.com/new (signed in as FrankMCodez).
-2. Repository name: `byabereyehe-webapp`
-3. Visibility: **Private** is recommended while it is still a concept;
-   choose Public if you want it showable.
-4. Do **not** tick "Add a README", ".gitignore" or a licence —
-   this folder already has them. Create the empty repository.
+The app uses JavaScript modules, so it must be served over http, not opened as a file.
 
-## 3. Push from VS Code (easiest)
+- **VS Code:** install the **Live Server** extension, right-click `index.html` → **Open with Live Server**.
+- **Terminal:** `python -m http.server 8000`, then open http://localhost:8000
 
-1. In VS Code, open the **Source Control** panel (branch icon).
-2. Click **Initialize Repository**.
-3. Type a commit message, e.g. `Initial Byabereyehe webapp mockup`,
-   and click **Commit** (accept "stage all" if asked).
-4. Click **Publish Branch** / **Publish to GitHub**, sign in to GitHub
-   if VS Code asks, and pick the `byabereyehe-webapp` repository
-   (or let VS Code create it, private or public).
-
-## 3 (alternative). Push from the terminal
-
-In the VS Code terminal, inside the `byabereyehe-webapp` folder:
+## 3. Day-to-day
 
 ```sh
-git init
+git pull                      # get your partners' latest work first
+# …make changes…
 git add .
-git commit -m "Initial Byabereyehe webapp mockup"
-git branch -M main
-git remote add origin https://github.com/FrankMCodez/byabereyehe-webapp.git
-git push -u origin main
+git commit -m "Say what changed and why"
+git push
 ```
 
-Git for Windows: https://git-scm.com/download/win
-Sign in to GitHub when prompted (browser sign-in or a personal access token).
+In VS Code you can do the same from the **Source Control** panel: write a message, **Commit**, then **Sync Changes**. Make sure the branch name in the bottom-left corner says `main`.
 
-## 4. Continue developing
+Each commit adds an entry to the change log at the bottom of `CLAUDE.md`.
 
-- Edit, then commit and push from VS Code's Source Control panel
-  (**Commit**, then **Sync Changes**).
-- Once the repo is on GitHub and connected, tell Ziggy — Muse's GitHub
-  access is already linked to FrankMCodez, so we can review, fix and
-  build on the same code from there. If the repo is private, select it
-  for Muse in the GitHub App settings so Ziggy can see it.
-- Suggested first refactor: split `index.html` into separate CSS/JS
-  files, then grow toward the deck's stack (Next.js + PWA front end,
-  Node/NestJS API, PostgreSQL/PostGIS).
+## 4. GitHub Pages (the live site)
+
+Already set up from **Settings → Pages**: *Deploy from a branch*, branch `main`, folder `/ (root)`.
+
+- Live site: https://frankmcodez.github.io/byabereyehe_webapp/
+- Every push to `main` republishes the site within a minute or two. Progress shows under the **Actions** tab.
+- Make `main` the default branch under **Settings → General → Default branch**.
 
 ## Notes
 
-- Map tiles (OpenStreetMap / Esri-Maxar), Leaflet and fonts need internet.
-- Bookings, payments and rides in the mockup are demos only.
-- `.gitignore` already excludes APKs, keystores and OS junk, so the
-  mobile build artifacts won't be pushed by accident later.
+- Map tiles, Leaflet and fonts load from the internet.
+- Bookings, payments and rides are simulated until the backend is connected. A banner says so on every page while `env` in `js/config.js` is `'development'`.
+- `.gitignore` keeps secrets (`.env`, keys), dependencies and Android build files out of Git.

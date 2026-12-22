@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-season="festive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Search and filter events happening in Kigali.">
+  <title>Events · BYABEREYEHE</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/theme-init.js"></script>
+  <script type="module" src="../js/pages/events.js"></script>
+</head>
+<body data-page="events">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Events in Kigali</h1>
+      <p>Search, filter by date and budget, and save your favourites. Prices and times are as listed on each event's source.</p>
+    </div>
+
+    <form class="filters" id="filters" role="search" aria-label="Filter events">
+      <div class="filter-grid">
+        <label class="span-2"><span class="visually-hidden">Search</span><input type="search" name="q" placeholder="Search events, venues, areas…" autocomplete="off"></label>
+        <label><span class="visually-hidden">Date</span><select name="when"></select></label>
+        <label><span class="visually-hidden">Budget</span><select name="budget"></select></label>
+        <label><span class="visually-hidden">Sort by</span>
+          <select name="sort">
+            <option value="date">Sort: Date</option>
+            <option value="low">Price: low → high</option>
+            <option value="high">Price: high → low</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="category-chips" role="group" aria-label="Category"></div>
+      <label class="check"><input type="checkbox" name="past"> Include past events</label>
+      <p class="small mt-1" id="result-count" aria-live="polite"></p>
+    </form>
+
+    <div class="grid" id="event-grid"></div>
+  </main>
+
+  <footer id="site-footer" class="site-footer wrap"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">BYABEREYEHE needs JavaScript turned on.</p></noscript>
+</body>
+</html>

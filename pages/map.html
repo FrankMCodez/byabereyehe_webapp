@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-season="festive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Map of Kigali venues with streets, satellite and travel layers.">
+  <title>Map · BYABEREYEHE</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/map.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="../js/theme-init.js"></script>
+  <script type="module" src="../js/pages/map.js"></script>
+</head>
+<body data-page="map">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Map — Kigali</h1>
+      <p>Drag to pan, use + / − to zoom and tap a pin. Pins are approximate, neighbourhood-level positions. Transit, traffic, walking and biking layers are sample data until live feeds are connected.</p>
+    </div>
+
+    <section class="map-controls" aria-label="Map controls">
+      <div class="map-control-row">
+        <span class="map-control-label" id="base-label">Map type</span>
+        <div class="map-type-toggle" role="group" aria-labelledby="base-label">
+          <button type="button" data-action="base" data-value="streets" class="active" aria-pressed="true">Streets</button>
+          <button type="button" data-action="base" data-value="satellite" aria-pressed="false">Satellite</button>
+        </div>
+      </div>
+      <div class="map-control-row">
+        <span class="map-control-label" id="layers-label">Details</span>
+        <div class="map-detail-chips" role="group" aria-labelledby="layers-label">
+          <button type="button" class="map-detail-chip" data-action="layer" data-value="transit" aria-pressed="false">🚌 Transit</button>
+          <button type="button" class="map-detail-chip" data-action="layer" data-value="traffic" aria-pressed="false">🚦 Traffic</button>
+          <button type="button" class="map-detail-chip" data-action="layer" data-value="walk" aria-pressed="false">🚶 Walk</button>
+          <button type="button" class="map-detail-chip" data-action="layer" data-value="biking" aria-pressed="false">🚲 Biking</button>
+          <button type="button" class="map-detail-chip" data-action="preview-toggle" aria-pressed="false">👁️ Street preview</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="mapbox leaflet-map" id="mapBox" role="region" aria-label="Map of Kigali venues">
+      <div class="map-fallback" id="map-fallback"><div><b>🗺️ The map needs an internet connection</b><p>Map tiles couldn't load. Use the venue list below, or reconnect and switch map type to retry.</p></div></div>
+    </div>
+    <div class="map-legend" id="map-legend" aria-live="polite"></div>
+    <div id="street-preview"></div>
+
+    <div class="two-col mt-2">
+      <section class="panel" id="map-info" aria-live="polite">
+        <h2>Pick a venue</h2>
+        <p class="small">Tap a pin on the map, or choose a venue from the list, to see what's on, directions and a ride home.</p>
+      </section>
+      <section class="panel" aria-labelledby="venue-list-title">
+        <h2 id="venue-list-title">Venues on this map</h2>
+        <ul class="chips" id="venue-list" style="list-style:none;padding:0;margin:0"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer wrap"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">BYABEREYEHE needs JavaScript turned on.</p></noscript>
+</body>
+</html>

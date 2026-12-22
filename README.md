@@ -1,66 +1,97 @@
-# Byabereyehe Webapp
+# BYABEREYEHE — web app
 
-A clickable web application mockup for discovering events and venues in
-Kigali, Rwanda, with a verified ride-home concept ("Ride Me Home").
+Discover events and venues in Kigali, book a ticket or a table, plan with friends, and get home safely with **Ride Me Home** (verified night drivers, *Abasare*).
 
-By Datanomics Technologies. Tagline: *Discover Kigali. Experience More.
-Get Home Safe.*
+A product of **DATANOMICS TECHNOLOGIES Ltd**, Kigali. Tagline: *Discover Kigali. Experience More. Get Home Safe.*
 
-## What's inside
+**Status:** in development. The front end is plain HTML, CSS and JavaScript (ES modules, no build step). Bookings, payments and ride dispatch run through service modules that simulate the backend until the API exists. The mobile app comes later; this repository is the web app only.
 
-- `index.html` — the whole webapp mockup in one self-contained file
-  (HTML + CSS + JavaScript, no build step). It includes:
-  - Web app and Mobile app views (the Concept note button opens
-    `concept-note.html`)
-  - Event discovery with search and category/date/budget filters
-    (December 2026 Kigali listings sourced from Facebook Events and
-    Instagram, each with its source link)
-  - Event detail with mock table/ticket booking (MoMo/Airtel, QR confirmation)
-  - Venues, saved events with group voting, business and admin previews,
-    and a seven-role switcher
-  - Map with OpenStreetMap (Default) and Esri/Maxar satellite tiles,
-    plus Transit / Traffic / Walk / Biking mock layers and a mock
-    Street View preview
-  - Light/Dark mode and a Normal/Festive season switch with distinct
-    colour palettes (Rwandan-inspired colours and imigongo patterns)
-  - Ride Me Home flow: fare estimate, verified driver, SOS, trip sharing
-- `concept-note.html` — the concept note on its own page: problem, journey,
-  modules and phases, roles, architecture, roadmap, seasonal themes and
-  the logo vote
-- `CLAUDE.md` — project notes and an automatic change log (see the file
-  for the one-time `git config core.hooksPath .githooks` setup)
-- `SETUP-VSCODE-GITHUB.md` — step-by-step: open in VS Code, run locally,
-  create the GitHub repo and push, so development continues from there
+Live site (GitHub Pages): https://frankmcodez.github.io/byabereyehe_webapp/
 
-The mobile/Android version is kept aside for now and is not in this zip.
+## Run it locally
 
-## Status
+The pages load JavaScript modules, so open them through a local web server, not by double-clicking the file.
 
-Concept mockup only. Bookings, payments and ride matching are demo
-interactions — nothing is really booked or paid. Event listings were
-checked on 16 December 2026; confirm on the linked source before going.
-Map tiles (OpenStreetMap / Esri), the Leaflet library and fonts load
-online, so the map needs an internet connection; the rest is bundled.
+- **VS Code:** install the Live Server extension, then right-click `index.html` → **Open with Live Server**.
+- **Terminal:** in the project folder run `python -m http.server 8000`, then open http://localhost:8000
 
-Map data: © OpenStreetMap contributors. Satellite tiles © Esri —
-Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community.
+## Pages
 
-## Run it
+| Page | File | Who can open it |
+| --- | --- | --- |
+| Discover (home) | `index.html` | Everyone |
+| Events (search and filters) | `pages/events.html` | Everyone |
+| Event detail and booking | `pages/event.html?id=<id>` | Everyone |
+| Venues | `pages/venues.html` | Everyone |
+| Venue profile | `pages/venue.html?id=<venue-id>` | Everyone |
+| Map | `pages/map.html?venue=<venue-id>` | Everyone |
+| Ride Me Home | `pages/ride.html?from=<pickup>&to=<destination>` | Everyone |
+| Saved & Plan | `pages/saved.html` | Everyone (their own data) |
+| My bookings | `pages/bookings.html` | Everyone (their own data) |
+| Business dashboard | `pages/business.html` | Business owners, event organizers, super admins |
+| Admin console | `pages/admin.html` | System admins, super admins |
+| Not found | `404.html` | Served by GitHub Pages for missing links |
+| Concept note | `docs/concept-note.html` | Project document, not part of the app |
 
-Open `index.html` in any modern browser, or serve the folder:
+Until real sign-in exists, the **Role** switcher in the header (development builds only) sets which partner and admin pages you can open.
 
-```sh
-python -m http.server 8000
-# then visit http://localhost:8000
+## Project structure
+
+```
+index.html                 Home page
+404.html                   Not-found page for GitHub Pages
+pages/                     One HTML file per page (shell + mount points)
+css/
+  main.css                 Entry point: imports the files below in order
+  tokens.css               Colour tokens: light/dark × normal/festive
+  base.css                 Reset, typography, utilities
+  layout.css               Header, navigation, page layout, footer
+  components.css           Buttons, cards, forms, panels, badges, toast…
+  seasons.css              Season-specific component colours
+  map.css                  Map page only (Leaflet, controls, legend)
+js/
+  config.js                App name, environment, time zone, storage prefix
+  theme-init.js            Applies saved theme/season before first paint
+  app.js                   Page bootstrap: header, footer, access check
+  core/                    Framework-free helpers
+    dom.js                 Safe html`` templates, queries, event delegation
+    router.js              Route registry (pages, access, nav) and url()
+    access.js              Roles and who can open what
+    preferences.js         Theme, season, role
+    storage.js             localStorage wrapper with change events
+    format.js              Money and Kigali dates
+    share.js               Share sheet / copy link
+  data/                    Seed data (replace with API responses)
+  services/                Data access used by pages — swap for fetch() later
+  components/              Reusable UI: header, footer, cards, toast…
+  pages/                   One script per page
+assets/                    Favicon and images
+docs/                      Project documents
+.githooks/post-commit      Writes the change log in CLAUDE.md
 ```
 
-In VS Code, install the recommended Live Server extension, then
-right-click `index.html` → **Open with Live Server**.
+## How the code fits together
 
-## Next development steps
+- **Pages** (`js/pages/*.js`) call `initPage('<route>')`, then load data through **services** and render with **components**.
+- **Services** are the only place that reads seed data or device storage. Their functions are `async` and named like API calls (`listEvents`, `getEvent`, `createBooking`), so moving to the backend means changing the service bodies, not the pages.
+- **Links** are built with `url('event', { id })` from `js/core/router.js`. Never hard-code page paths in scripts.
+- **HTML** is rendered with the `html` tagged template, which escapes values automatically. Use `raw()` only for markup written in this codebase.
+- **Events** use `data-action` attributes and delegated listeners, not inline `onclick`.
 
-1. Split `index.html` into `css/` and `js/` files (or move to Next.js,
-   as in the concept deck: Next.js + PWA, Node/NestJS API, PostgreSQL/PostGIS).
-2. Replace the hard-coded December listings with real event data.
-3. Add authentication and the seven roles for real.
-4. Wire Ride Me Home dispatch, MoMo/Airtel payments and notifications.
+## Data
+
+- Event listings were checked on 16 December 2026 against their Facebook Events and Instagram sources. Each event links to its source, so confirm times and prices there.
+- Venue map positions are approximate (neighbourhood level).
+- Map tiles: © OpenStreetMap contributors. Satellite tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community.
+- Transit, traffic, walking and biking layers are sample data until live feeds are connected.
+
+## Roadmap
+
+1. Backend: Node.js / NestJS API with PostgreSQL + PostGIS. Replace each `js/services/*` module with API calls.
+2. Sign-in and the seven roles enforced on the server. Remove the development role switcher.
+3. MoMo and Airtel Money payments, booking confirmation and real QR tickets.
+4. Ride Me Home dispatch over WebSockets, live trip sharing and SOS escalation.
+5. Move the front end to Next.js (PWA) once the API is stable.
+6. Mobile app.
+
+See `CLAUDE.md` for working rules and the automatic change log.
