@@ -27,21 +27,22 @@
           <p>A verified driver drives <b class="text-strong">you home in your own car</b> — or choose a private cab. ID verified, licence checked, insured, with SOS and live trip sharing.</p>
         </div>
         <form class="panel form" id="ride-form" novalidate>
-          <label>Ride type<select name="type"></select></label>
-          <label>Pickup<input name="from" autocomplete="off" placeholder="e.g. Paddock Lounge, Kigali" required></label>
-          <label>Destination<input name="to" autocomplete="street-address" placeholder="e.g. Kicukiro, Kigali" required></label>
-          <label>Your car (for a night driver)<input name="car" placeholder="e.g. Toyota RAV4 · RAE 123A"></label>
-          <div class="row" id="safety"></div>
-          <div class="notice">
-            <span class="small">Estimated fare</span>
-            <div id="fare" style="font-size:26px;font-weight:800;color:var(--amber2)" aria-live="polite"></div>
-            <span class="small">Night rate. Your driver confirms the final fare before the trip starts.</span>
-          </div>
-          <p class="small" id="ride-error" role="alert" style="color:var(--red);font-weight:800"></p>
+          <div id="ride-fields"></div>
+          <div id="ride-cta"></div>
           <button class="btn btn-amber" type="submit">Find my verified driver →</button>
         </form>
       </section>
-      <aside class="panel" id="trip-card" aria-live="polite" aria-label="Your trip"></aside>
+      <aside class="panel" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps-list">
+          <li><b>Request</b> — pickup, destination and, for a night driver, your car.</li>
+          <li><b>Get matched</b> — a verified driver accepts. You see their ID, rating and ETA.</li>
+          <li><b>Check and go</b> — confirm the driver's ID before handing over your keys.</li>
+          <li><b>Travel safely</b> — share your live trip; SOS reaches our operations team.</li>
+          <li><b>Rate</b> — both sides rate each other after the trip.</li>
+        </ol>
+        <p class="small">Demo: drivers, payments and SOS alerts are simulated.</p>
+      </aside>
     </div>
   </main>
 

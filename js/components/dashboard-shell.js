@@ -12,11 +12,11 @@
  * Page HTML provides: #shell-top, #shell-nav, #shell-crumbs, #main, #shell-tabs, #toast.
  */
 import { APP } from '../config.js';
-import { ROUTES, ROLE_NAV, url } from '../core/router.js';
+import { ROUTES, ROLE_NAV, tabsFor, url } from '../core/router.js';
 import { html, render, onAction, $ } from '../core/dom.js';
 import { ROLES, canAccess, homeRoute } from '../core/access.js';
 import { getTheme, getSeason } from '../core/preferences.js';
-import { guardRoute, showFlash } from '../app.js';
+import { guardRoute, showFlash, routeEnabled } from '../app.js';
 import { currentUser, signOut } from '../services/auth.js';
 import { unreadCount } from '../services/notifications.js';
 import { switchGroup, markSwitch, displayHandlers, SEASON_OPTIONS, THEME_OPTIONS } from './header.js';
@@ -25,7 +25,7 @@ import { mountNotificationList } from './notification-list.js';
 import { openModal } from './modal.js';
 
 function navItems(user) {
-  return ROLE_NAV[user.role].filter((name) => ROUTES[name] && canAccess(ROUTES[name].access, user));
+  return ROLE_NAV[user.role].filter((name) => ROUTES[name] && ROUTES[name].nav !== false && canAccess(ROUTES[name].access, user) && routeEnabled(name));
 }
 
 function navLink(name, current, cls = '') {
@@ -135,7 +135,7 @@ export function initShell(current, opts = {}) {
       <a href="${url('home')}"><span class="nav-icon" aria-hidden="true">🌍</span><span class="nav-label">Public site</span></a>
     </div>`);
 
-  const tabs = items.filter((n) => ROUTES[n].tab).slice(0, 4);
+  const tabs = tabsFor(user.role).filter((n) => items.includes(n)).slice(0, 4);
   render($('#shell-tabs'), html`
     ${tabs.map((n) => navLink(n, current, 'tab'))}
     <button type="button" class="tab" data-action="more"><span class="nav-icon" aria-hidden="true">☰</span><span class="nav-label">More</span></button>`);

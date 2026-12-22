@@ -1,56 +1,24 @@
 /**
- * My bookings: booking references, status and cancellation.
+ * Public Bookings page. Signed-in General users are sent to My bookings in
+ * their area; everyone else is invited to sign in.
  */
 import { initPage } from '../app.js';
-import { html, render, onAction, $ } from '../core/dom.js';
+import { html, render, $ } from '../core/dom.js';
 import { url } from '../core/router.js';
-import { listEvents, dateLabel } from '../services/events.js';
-import { listBookings, cancelBooking, STATUS_LABELS } from '../services/bookings.js';
-import { bookingCode } from '../components/booking-code.js';
+import { currentUser } from '../services/auth.js';
 import { emptyState } from '../components/empty-state.js';
-import { toast } from '../components/toast.js';
 
-let events = [];
-
-async function draw() {
-  const bookings = await listBookings();
-  render($('#booking-list'), bookings.length
-    ? bookings.map((b) => {
-      const e = events.find((x) => x.id === b.eventId);
-      const cancelled = b.status === 'cancelled';
-      return html`
-        <article class="panel${cancelled ? ' is-past' : ''}" style="${cancelled ? 'opacity:.65' : ''}">
-          <div class="row" style="justify-content:space-between;align-items:flex-start">
-            <div>
-              <span class="badge ${cancelled ? 'badge-muted' : 'badge-cat'}">${STATUS_LABELS[b.status] || b.status}</span>
-              <h2 class="mt-1">${e ? html`<a href="${url('event', { id: e.id })}">${e.title}</a>` : 'Event no longer listed'}</h2>
-              <p class="small">${e ? html`${dateLabel(e)} · ${e.venueName}<br>` : ''}${b.type} · ${b.payment} · 0${b.phone}<br>
-              Requested ${new Date(b.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</p>
-            </div>
-            ${cancelled ? '' : html`<button type="button" class="btn btn-outline btn-sm" data-action="cancel" data-ref="${b.reference}">Cancel booking</button>`}
-          </div>
-          ${bookingCode(b.reference)}
-        </article>`;
-    })
-    : emptyState({
-      title: 'No bookings yet',
-      text: 'Book a ticket or a table from any event page and it will appear here.',
-      action: html`<a class="btn btn-amber" href="${url('events')}">Browse events</a>`,
-    }));
-}
-
-async function main() {
+function main() {
+  const user = currentUser();
+  if (user && user.role === 'user') { window.location.replace(url('user/bookings')); return; }
   if (!initPage('bookings')) return;
-  events = await listEvents();
-  await draw();
-  onAction($('#booking-list'), {
-    async cancel(el) {
-      if (!window.confirm('Cancel this booking?')) return;
-      await cancelBooking(el.dataset.ref);
-      toast('Booking cancelled');
-      draw();
-    },
-  });
+  render($('#booking-list'), user
+    ? emptyState({ title: 'Bookings live in General user accounts', text: 'Use Switch role (demo) at the top to book as a General user.' })
+    : emptyState({
+      title: 'Sign in to see your bookings',
+      text: 'Your tickets, table requests, booking codes and receipts are kept in your account.',
+      action: html`<a class="btn btn-amber" href="${url('login', { next: url('user/bookings') })}">🔑 Sign in (demo)</a>`,
+    }));
 }
 
 main();

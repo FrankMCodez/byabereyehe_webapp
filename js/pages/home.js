@@ -4,11 +4,12 @@
 import { initPage } from '../app.js';
 import { html, render, $ } from '../core/dom.js';
 import { url } from '../core/router.js';
-import { todayISO, shortDate, weekendRange, plural } from '../core/format.js';
+import { todayISO, shortDate, plural } from '../core/format.js';
 import { getSeason } from '../core/preferences.js';
-import { listEvents, isPast, isOn, isThisWeekend, isFestive, byDate } from '../services/events.js';
+import { listEvents, isPast, isOn, byDate } from '../services/events.js';
 import { listVenues } from '../services/venues.js';
-import { eventCard, bindEventCardActions } from '../components/event-card.js';
+import { bindEventCardActions } from '../components/event-card.js';
+import { eventRails } from '../components/event-rails.js';
 
 const HERO = {
   festive: { pill: 'Muraho, Kigali! · December', title: html`Byabereyehe?<br><span>Where's the party tonight?</span>` },
@@ -16,12 +17,6 @@ const HERO = {
 };
 
 let events = [];
-
-function rail(id, list, emptyText) {
-  render($(id), list.length
-    ? list.map((e) => eventCard(e))
-    : html`<p class="small">${emptyText} <a href="${url('events')}">See all upcoming events →</a></p>`);
-}
 
 function renderHero(upcoming, venueCount) {
   const season = getSeason();
@@ -41,22 +36,6 @@ function renderHero(upcoming, venueCount) {
     <span class="pill">Pay with MoMo &amp; Airtel</span>`);
 }
 
-function renderRails(upcoming) {
-  const today = todayISO();
-  const { start, end } = weekendRange(today);
-  const festive = getSeason() === 'festive';
-
-  rail('#rail-tonight', events.filter((e) => isOn(e, today)), 'Nothing listed for tonight yet.');
-  $('#weekend-sub').textContent = `${shortDate(start)} – ${shortDate(end)} · Parties, throwbacks & live music`;
-  rail('#rail-weekend', upcoming.filter((e) => isThisWeekend(e, today)), 'Nothing listed for this weekend yet.');
-
-  $('#season-title').textContent = festive ? 'Christmas in Kigali' : 'Coming up';
-  $('#season-sub').textContent = festive ? 'Noheli i Kigali · festive dinners, brunches and markets' : 'The next events on the calendar';
-  rail('#rail-season',
-    festive ? upcoming.filter(isFestive) : upcoming.filter((e) => !isFestive(e)).slice(0, 6),
-    festive ? 'No festive listings coming up.' : 'Nothing else coming up yet.');
-}
-
 async function main() {
   if (!initPage('home')) return;
   const [allEvents, venues] = await Promise.all([listEvents(), listVenues()]);
@@ -64,7 +43,7 @@ async function main() {
   const draw = () => {
     const upcoming = events.filter((e) => !isPast(e));
     renderHero(upcoming, venues.length);
-    renderRails(upcoming);
+    render($('#rails'), eventRails(events, getSeason()));
   };
   draw();
   bindEventCardActions($('#main'), () => events);

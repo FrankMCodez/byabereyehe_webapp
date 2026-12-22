@@ -1,29 +1,36 @@
 /**
- * Saved events for the current visitor, kept on this device.
- * When accounts exist, sync this list to the user's profile.
+ * Saved events and venues. Signed-in users keep their own list; guests keep
+ * one on this device. BACKEND TODO: sync to the user's profile.
  */
 import { storage } from '../core/storage.js';
+import { currentUser } from './auth.js';
 
-const KEY = 'saved';
-
-export function listSavedIds() {
-  const ids = storage.get(KEY, []);
-  return Array.isArray(ids) ? ids.map(Number) : [];
+function key(kind) {
+  const user = currentUser();
+  const base = kind === 'venue' ? 'savedVenues' : 'saved';
+  return user ? `${base}:${user.id}` : base;
 }
 
-export function isSaved(id) {
-  return listSavedIds().includes(Number(id));
+function list(kind) {
+  const ids = storage.get(key(kind), []);
+  return Array.isArray(ids) ? ids : [];
 }
 
-/** Toggle and return the new state (true = now saved). */
-export function toggleSaved(id) {
-  const ids = listSavedIds();
-  const n = Number(id);
-  const next = ids.includes(n) ? ids.filter((x) => x !== n) : [...ids, n];
-  storage.set(KEY, next);
-  return next.includes(n);
+function toggle(kind, id, normalise) {
+  const ids = list(kind).map(normalise);
+  const value = normalise(id);
+  const next = ids.includes(value) ? ids.filter((x) => x !== value) : [...ids, value];
+  storage.set(key(kind), next);
+  return next.includes(value);
 }
 
-export function savedCount() {
-  return listSavedIds().length;
-}
+/* Events (numeric ids) */
+export const listSavedIds = () => list('event').map(Number);
+export const isSaved = (id) => listSavedIds().includes(Number(id));
+export const toggleSaved = (id) => toggle('event', id, Number);
+export const savedCount = () => listSavedIds().length;
+
+/* Venues (string ids) */
+export const listSavedVenueIds = () => list('venue').map(String);
+export const isVenueSaved = (id) => listSavedVenueIds().includes(String(id));
+export const toggleSavedVenue = (id) => toggle('venue', id, String);

@@ -11,14 +11,26 @@ import { ROUTES, url } from './core/router.js';
 import { canAccess, rolesWith, homeRoute, ROLES } from './core/access.js';
 import { setFlash, consumeFlash } from './core/flash.js';
 import { currentUser } from './services/auth.js';
+import { isEnabled } from './services/platform.js';
 import { renderHeader } from './components/header.js';
 import { renderFooter } from './components/footer.js';
 import { toast } from './components/toast.js';
+
+/** Is this route's feature switched on? (Super Admin feature flags) */
+export function routeEnabled(name) {
+  const route = ROUTES[name];
+  return !!route && (!route.flag || isEnabled(route.flag));
+}
 
 export function guardRoute(name) {
   const route = ROUTES[name];
   if (!route) return true;
   const user = currentUser();
+  if (!routeEnabled(name)) {
+    setFlash(`${route.title} is switched off right now.`);
+    window.location.replace(url(user ? homeRoute(user.role) : 'home'));
+    return false;
+  }
   if (canAccess(route.access, user)) return true;
 
   if (!user) {

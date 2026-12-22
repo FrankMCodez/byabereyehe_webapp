@@ -9,17 +9,28 @@ import { html, render, onAction } from '../core/dom.js';
 import { ROLES, homeRoute } from '../core/access.js';
 import { getTheme, setTheme, getSeason, setSeason } from '../core/preferences.js';
 import { currentUser, signOut } from '../services/auth.js';
+import { isEnabled } from '../services/platform.js';
 import { savedCount } from '../services/saved.js';
 import { activeBookingCount } from '../services/bookings.js';
 import { roleSwitcher, bindRoleSwitcher } from './role-switcher.js';
 import { toast } from './toast.js';
 
-const COUNTERS = { saved: savedCount, bookings: activeBookingCount };
+const routeEnabled = (n) => !ROUTES[n].flag || isEnabled(ROUTES[n].flag);
+
+const COUNTERS = {
+  saved: savedCount,
+  bookings: () => { const u = currentUser(); return u ? activeBookingCount(u.id) : 0; },
+};
+
+/** Signed-in General users get their own versions of the personal pages. */
+const USER_AREA = { saved: 'user/saved', bookings: 'user/bookings', ride: 'user/rides' };
 
 function navLink(name, current) {
   const route = ROUTES[name];
+  const user = currentUser();
+  const target = user && user.role === 'user' && USER_AREA[name] ? USER_AREA[name] : name;
   const counter = route.counter ? html`<span class="nav-count" data-counter="${route.counter}">${COUNTERS[route.counter]() || ''}</span>` : '';
-  return html`<a href="${url(name)}"${current === name ? html` aria-current="page"` : ''}><span aria-hidden="true">${route.icon}</span>${route.title}${counter}</a>`;
+  return html`<a href="${url(target)}"${current === name ? html` aria-current="page"` : ''}><span aria-hidden="true">${route.icon}</span>${route.title}${counter}</a>`;
 }
 
 export function switchGroup(label, attr, options, active) {
@@ -52,7 +63,7 @@ export const displayHandlers = (root) => ({
 function template(current) {
   const user = currentUser();
   const names = Object.keys(ROUTES);
-  const visible = (nav) => names.filter((n) => ROUTES[n].nav === nav);
+  const visible = (nav) => names.filter((n) => ROUTES[n].nav === nav && routeEnabled(n));
 
   return html`
     ${APP.env === 'development' ? html`<div class="dev-banner">Demo build — sign-in, bookings, payments, rides and approvals are demo interactions.</div>` : ''}

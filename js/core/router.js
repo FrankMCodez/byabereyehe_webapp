@@ -16,7 +16,7 @@ const PUBLIC_ROUTES = {
   venues:   { path: 'pages/venues.html',      title: 'Venues',       icon: '📍', access: 'public', nav: 'primary' },
   venue:    { path: 'pages/venue.html',       title: 'Venue',                    access: 'public' },
   map:      { path: 'pages/map.html',         title: 'Map',          icon: '🗺️', access: 'public', nav: 'primary' },
-  ride:     { path: 'pages/ride.html',        title: 'Ride Me Home', icon: '🚗', access: 'public', nav: 'primary' },
+  ride:     { path: 'pages/ride.html',        title: 'Ride Me Home', icon: '🚗', access: 'public', nav: 'primary', flag: 'rideMeHome' },
   saved:    { path: 'pages/saved.html',       title: 'Saved & Plan', icon: '❤️', access: 'public', nav: 'personal', counter: 'saved' },
   bookings: { path: 'pages/bookings.html',    title: 'My bookings',  icon: '🎫', access: 'public', nav: 'personal', counter: 'bookings' },
   login:    { path: 'pages/login.html',       title: 'Sign in',      icon: '🔑', access: 'public' },
@@ -24,23 +24,33 @@ const PUBLIC_ROUTES = {
 };
 
 /**
- * Screens inside each role area. Later build steps add screens here;
- * `tab: true` puts the screen in the phone bottom tab bar (max 4 + More).
+ * Screens inside each role area. Every role has dashboard / profile / settings;
+ * later build steps add role screens to ROLE_EXTRA_SCREENS.
+ * `nav: false` keeps a screen out of the menu (e.g. a detail page).
+ * `flag` hides the screen when that feature flag is off (services/platform.js).
  */
-export const ROLE_SCREENS = Object.freeze({
-  dashboard: { title: 'Dashboard', icon: '🏠', tab: true },
-  profile:   { title: 'Profile',   icon: '👤', tab: true },
-  settings:  { title: 'Settings',  icon: '⚙️', tab: true },
-});
+const COMMON_SCREENS = {
+  dashboard: { title: 'Dashboard', icon: '🏠' },
+  profile:   { title: 'Profile',   icon: '👤' },
+  settings:  { title: 'Settings',  icon: '⚙️' },
+};
+
+const ROLE_EXTRA_SCREENS = {
+  user: {
+    saved:    { title: 'Saved & groups', icon: '❤️' },
+    plan:     { title: 'Group plan',     icon: '🗳️', nav: false },
+    bookings: { title: 'My bookings',    icon: '🎫' },
+    rides:    { title: 'Rides',          icon: '🚗', flag: 'rideMeHome' },
+    wallet:   { title: 'Wallet',         icon: '💳' },
+  },
+};
 
 const ROLE_ROUTES = {};
 ROLE_KEYS.forEach((role) => {
-  Object.entries(ROLE_SCREENS).forEach(([screen, meta]) => {
+  Object.entries({ ...COMMON_SCREENS, ...(ROLE_EXTRA_SCREENS[role] || {}) }).forEach(([screen, meta]) => {
     ROLE_ROUTES[`${role}/${screen}`] = {
       path: `pages/${role}/${screen}.html`,
-      title: meta.title,
-      icon: meta.icon,
-      tab: meta.tab,
+      ...meta,
       access: `area.${role}`,
       role,
       screen,
@@ -51,11 +61,11 @@ ROLE_KEYS.forEach((role) => {
 export const ROUTES = Object.freeze({ ...PUBLIC_ROUTES, ...ROLE_ROUTES });
 
 /**
- * Role navigation: role-area screens first, then public pages that role uses.
- * Order = sidebar order. Only routes the user can open are shown.
+ * Role navigation: role-area screens and the public pages that role uses.
+ * Order = sidebar order. Only routes the user can open (and whose feature is on) show.
  */
 export const ROLE_NAV = Object.freeze({
-  user:       ['user/dashboard', 'events', 'saved', 'bookings', 'ride', 'map', 'user/profile', 'user/settings'],
+  user:       ['user/dashboard', 'events', 'venues', 'map', 'user/saved', 'user/bookings', 'user/rides', 'user/wallet', 'user/profile', 'user/settings'],
   business:   ['business/dashboard', 'venues', 'events', 'business/profile', 'business/settings'],
   organizer:  ['organizer/dashboard', 'events', 'venues', 'organizer/profile', 'organizer/settings'],
   driver:     ['driver/dashboard', 'map', 'driver/profile', 'driver/settings'],
@@ -63,6 +73,15 @@ export const ROLE_NAV = Object.freeze({
   admin:      ['admin/dashboard', 'events', 'venues', 'admin/profile', 'admin/settings'],
   superadmin: ['superadmin/dashboard', 'admin/dashboard', 'events', 'superadmin/profile', 'superadmin/settings'],
 });
+
+/** Phone bottom tab bar: up to four items per role, plus "More". */
+export const ROLE_TABS = Object.freeze({
+  user: ['user/dashboard', 'events', 'user/bookings', 'user/rides'],
+});
+
+export function tabsFor(role) {
+  return ROLE_TABS[role] || [`${role}/dashboard`, `${role}/profile`, `${role}/settings`];
+}
 
 /** Link to a page, with optional query parameters: url('event', { id: 3 }). */
 export function url(name, params = {}) {

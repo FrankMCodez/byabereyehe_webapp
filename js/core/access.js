@@ -50,8 +50,8 @@ const ADMIN_CAPS = ['area.admin', 'approvals.decide', 'moderation', 'users.manag
 
 const DEFAULT_MATRIX = Object.freeze({
   user: ['area.user', 'bookings.create', 'rides.request'],
-  business: ['area.business', 'venues.manage', 'bookings.create'],
-  organizer: ['area.organizer', 'events.create', 'bookings.create'],
+  business: ['area.business', 'venues.manage'],
+  organizer: ['area.organizer', 'events.create'],
   driver: ['area.driver', 'rides.drive'],
   provider: ['area.provider', 'cars.manage', 'rides.drive'],
   admin: ADMIN_CAPS,

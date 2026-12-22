@@ -16,7 +16,7 @@ export function bookingCode(reference) {
       <div class="qr" aria-hidden="true">${cells.map((c) => html`<i class="${c}"></i>`)}</div>
       <div>
         <span class="small">Booking reference</span>
-        <div class="text-strong" style="font-size:18px;letter-spacing:.04em">${reference}</div>
+        <div class="booking-ref">${reference}</div>
       </div>
     </div>`;
 }

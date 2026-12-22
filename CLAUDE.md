@@ -34,6 +34,7 @@ See `README.md` for the full tree and the page list. In short:
 - **Roles and access:** seven roles (`user`, `business`, `organizer`, `driver`, `provider`, `admin`, `superadmin`). Each route's `access` is `public`, `signed-in` or a capability; `js/core/access.js` maps roles to capabilities (the Super Admin can edit the matrix). Demo sign-in lives in `js/services/auth.js`; "Switch role (demo)" signs in as that role's demo account. The server must enforce access once the backend exists.
 - **Role areas:** `pages/<role>/<screen>.html` + `js/pages/<role>-<screen>.js`, registered via `ROLE_SCREENS` / `ROLE_NAV` in `js/core/router.js`, rendered inside `initShell()`. Shared logic goes in `js/pages/shared/`.
 - **Cross-role actions** go through services that notify the affected role (`services/notifications.js`), log admin actions (`services/audit.js`) and use the shared approvals queue (`services/approvals.js`).
+- **Data flows (demo, localStorage):** bookings (`services/bookings.js`) move `requested → confirmed → checked-in` (or `declined / cancelled / no-show`); paid tickets are confirmed at once and charged to the wallet (`services/wallet.js`), cancellations refund. Trips (`services/rides.js`) move `searching → assigned → on-trip → completed` (or `cancelled`); until step 4, `demoDispatch()` assigns the demo driver. Fees and feature flags come from `services/platform.js` (Super Admin edits them in step 6) — read them, never hard-code them.
 - **Forms:** build fields with `components/form-field.js`, validate with `validateForm()` (inline errors), confirm destructive actions with `confirmAction()` from `components/modal.js`, and toast every save.
 - **No inline styles in new code;** use `css/dashboard.css` and existing tokens.
 - **Honest UI:** sign-in, bookings, payments, ride matching and approvals are demo interactions; the banner and `Demo` tags say so. Seed data other than the sourced event listings is marked demo. Never invent real events, prices, ratings or people.
@@ -63,6 +64,62 @@ git config core.hooksPath .githooks
 Each person who clones the repository runs this command once. Git doesn't switch hooks on by itself, for security reasons.
 
 <!-- CHANGELOG:START -->
+
+### 2026-12-22 21:59 · Frank Shimirwa Muyoboke · `feature/role-dashboards`
+Role dashboards step 2: General user area
+
+- Modified: `README.md`
+- Modified: `css/dashboard.css`
+- Modified: `css/tokens.css`
+- Modified: `index.html`
+- Modified: `js/app.js`
+- Added: `js/components/booking-card.js`
+- Modified: `js/components/booking-code.js`
+- Added: `js/components/booking-form.js`
+- Modified: `js/components/dashboard-shell.js`
+- Modified: `js/components/empty-state.js`
+- Added: `js/components/event-rails.js`
+- Modified: `js/components/header.js`
+- Added: `js/components/receipt.js`
+- Added: `js/components/ride-form.js`
+- Added: `js/components/trip-card.js`
+- Modified: `js/core/access.js`
+- Modified: `js/core/router.js`
+- Deleted: `js/data/plan.js`
+- Added: `js/data/plans.js`
+- Added: `js/data/platform.js`
+- Modified: `js/data/rides.js`
+- Added: `js/data/wallet.js`
+- Modified: `js/pages/bookings.js`
+- Modified: `js/pages/event.js`
+- Modified: `js/pages/home.js`
+- Modified: `js/pages/ride.js`
+- Modified: `js/pages/saved.js`
+- Modified: `js/pages/shared/profile-page.js`
+- Added: `js/pages/user-bookings.js`
+- Modified: `js/pages/user-dashboard.js`
+- Added: `js/pages/user-plan.js`
+- Modified: `js/pages/user-profile.js`
+- Added: `js/pages/user-rides.js`
+- Added: `js/pages/user-saved.js`
+- Modified: `js/pages/user-settings.js`
+- Added: `js/pages/user-wallet.js`
+- Modified: `js/pages/venue.js`
+- Modified: `js/services/bookings.js`
+- Deleted: `js/services/plan.js`
+- Added: `js/services/plans.js`
+- Added: `js/services/platform.js`
+- Modified: `js/services/rides.js`
+- Modified: `js/services/saved.js`
+- Added: `js/services/wallet.js`
+- Modified: `pages/bookings.html`
+- Modified: `pages/ride.html`
+- Modified: `pages/saved.html`
+- Added: `pages/user/bookings.html`
+- Added: `pages/user/plan.html`
+- Added: `pages/user/rides.html`
+- Added: `pages/user/saved.html`
+- Added: `pages/user/wallet.html`
 
 ### 2026-12-22 18:18 · Frank Shimirwa Muyoboke · `feature/role-dashboards`
 Role dashboards step 1: demo auth, role shell and shared components

@@ -191,3 +191,67 @@
 .account-status{margin:0}
 .mb-2{margin-bottom:14px}
 .notice.mb-2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ---------- Step 2: General user area ---------- */
+.empty-title{font-size:17px}
+.booking-ref{font-size:18px;font-weight:800;letter-spacing:.04em;color:var(--text)}
+.meta-lg{font-size:15px}
+.body-text{line-height:1.6}
+.form-error{color:var(--red);font-weight:800;font-size:13px;margin:0}
+.big-number{font-size:32px;font-weight:800;margin:4px 0}
+.stack-lg{display:grid;gap:14px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.panel-head h2,.panel-head h3{margin:0}
+.panel-head a{font-weight:800;font-size:13px}
+.link-list{list-style:none;margin:0;padding:0;display:grid}
+.link-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.link-list li:last-child{border-bottom:0}
+.link-list li>span{display:grid;gap:2px;justify-items:start}
+.link-list a{font-weight:800}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 12px}
+.steps-list{margin:0;padding-left:20px;line-height:1.7;display:grid;gap:6px}
+.is-faded{opacity:.65}
+
+/* Booking cards, summary, receipts */
+.booking-card{display:grid;gap:10px}
+.booking-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.booking-title{font-family:Manrope,system-ui,sans-serif;font-size:17px;margin:8px 0 4px}
+.booking-title a{color:var(--text)}
+.booking-actions{display:flex;gap:8px;flex-wrap:wrap}
+.summary{background:var(--input);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.summary-lines,.receipt-lines{display:grid;gap:6px;margin:0}
+.summary-lines div,.receipt-lines div{display:flex;justify-content:space-between;gap:12px}
+.summary-lines dt,.receipt-lines dt{color:var(--muted);font-weight:700}
+.summary-lines dd,.receipt-lines dd{margin:0;font-weight:800;text-align:right}
+.summary-total{font-size:17px;font-weight:800;margin:0}
+.summary-total dt{color:var(--text) !important}
+.receipt{display:grid;gap:10px}
+.receipt-brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;margin:0;display:flex;gap:8px;align-items:center}
+@media print{
+  body>*:not(dialog){display:none !important}
+  .modal{position:static;max-width:none}
+  .modal-actions,.modal-head .icon-btn{display:none}
+}
+
+/* Plans and votes */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.plan-card h3{font-family:Manrope,system-ui,sans-serif;font-size:17px;margin:0 0 6px}
+.vote-card h3{font-family:Manrope,system-ui,sans-serif;font-size:16px}
+.vote-meter{width:100%;height:12px}
+
+/* Rides */
+.fare{font-size:26px;font-weight:800;color:var(--amber2)}
+.trip-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.trip-head h2{margin:0}
+.driver-row{display:flex;gap:12px;align-items:center;margin:12px 0}
+.driver-row p{margin:4px 0 0}
+.eta{display:grid;gap:6px;background:var(--input);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.eta b{font-size:20px}
+.eta-progress{width:100%;height:10px;accent-color:var(--amber)}
+.ride-widget p{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.star{cursor:pointer;font-size:30px;color:var(--muted2);min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+.stars:has(.star:hover) .star{color:var(--amber)}
+.stars .star:hover~.star{color:var(--muted2)}
+.star:has(input:checked),.star:has(~.star input:checked){color:var(--amber)}
+.stars:has(input:checked) .star:has(input:checked)~.star{color:var(--muted2)}
+.star:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}

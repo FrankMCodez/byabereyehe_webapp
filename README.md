@@ -26,8 +26,8 @@ The pages load JavaScript modules, so open them through a local web server, not 
 | Venue profile | `pages/venue.html?id=<venue-id>` | Everyone |
 | Map | `pages/map.html?venue=<venue-id>` | Everyone |
 | Ride Me Home | `pages/ride.html?from=<pickup>&to=<destination>` | Everyone |
-| Saved & Plan | `pages/saved.html` | Everyone (their own data) |
-| My bookings | `pages/bookings.html` | Everyone (their own data) |
+| Saved | `pages/saved.html` | Guests (signed-in users go to their area) |
+| My bookings | `pages/bookings.html` | Guests see a sign-in prompt |
 | Sign in (demo) | `pages/login.html` | Everyone |
 | Role areas | `pages/<role>/<screen>.html` | That role only (see below) |
 | Not found | `404.html` | Served by GitHub Pages for missing links |
@@ -49,10 +49,14 @@ Every role has its own area with a dashboard, profile and settings, inside a sha
 
 All demo accounts are fictional. Sign-in, bookings, payments, rides and approvals are demo interactions stored in your browser (localStorage). The old `pages/business.html` and `pages/admin.html` links redirect to the new dashboards.
 
+**General user area** (`pages/user/`): dashboard (active ride, upcoming bookings, saved events, picks from your interests, Tonight / Weekend / Christmas rails), Saved & groups (saved events and venues, group plans with invite link and voting), My bookings (codes, receipts, cancel with refund, history), Rides (Ride Me Home or private cab, live trip with ETA, SOS and trip sharing, rating, history), Wallet (MoMo / Airtel methods, transactions), Profile and Settings (interests, home area, budget, emergency contact). Booking and requesting rides need a General user account; the public Saved, Bookings and Ride pages send signed-in users to their own area.
+
+Until drivers accept trips themselves (step 4), a labelled **demo dispatch** assigns the demo night driver a few seconds after a request.
+
 Role areas are being built in steps on the `feature/role-dashboards` branch:
 
 1. Foundation: demo sign-in, role switcher, route guard, dashboard shell, shared components, notifications, settings. ✅
-2. General user area.
+2. General user area. ✅
 3. Event organizer and Business owner areas.
 4. Night driver and Private car provider areas.
 5. System admin area.

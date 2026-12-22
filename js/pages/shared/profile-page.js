@@ -9,7 +9,7 @@ import { shortDate } from '../../core/format.js';
 import { getSettings } from '../../services/settings.js';
 import { statusPill } from '../../components/status-pill.js';
 
-export function renderProfile(role, { extraRows } = {}) {
+export async function renderProfile(role, { extraRows } = {}) {
   const ctx = initShell(`${role}/profile`);
   if (!ctx) return;
   const { user } = ctx;
@@ -20,7 +20,7 @@ export function renderProfile(role, { extraRows } = {}) {
     ['Phone', profile.phone],
     ['Area', profile.area],
     ['Member since', `${shortDate(user.joined)} ${user.joined.slice(0, 4)}`],
-    ...(extraRows ? extraRows(user) : []),
+    ...(extraRows ? await extraRows(user) : []),
   ];
   render($('#profile-root'), html`
     <section class="profile-card panel">
