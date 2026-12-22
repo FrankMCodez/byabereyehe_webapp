@@ -1,58 +1,70 @@
 /**
- * System admin dashboard. Starter layout plus the verification queue carried
- * over from the old Admin page; the full approvals queue arrives in step 5.
+ * System admin dashboard. Step 3 adds a working approvals list (events,
+ * venues, verifications): approve, or reject with a reason. The full
+ * approvals queue, moderation and support arrive in step 5.
  */
 import { renderRoleHome } from './shared/role-home.js';
 import { html, render, onAction } from '../core/dom.js';
-import { getQueue, approve, getStats } from '../services/admin.js';
-import { logAction } from '../services/audit.js';
+import { timeAgo } from '../core/format.js';
+import { listApprovals, decide, APPROVAL_TYPES } from '../services/approvals.js';
 import { statGrid } from '../components/stat-card.js';
 import { statusPill } from '../components/status-pill.js';
 import { dataTable, loadingBlock, errorBlock } from '../components/data-table.js';
-import { confirmAction } from '../components/modal.js';
+import { confirmAction, reasonModal } from '../components/modal.js';
 import { toast } from '../components/toast.js';
+
+const ICON = { event: '🎤', venue: '🏢', verification: '🪪' };
 
 renderRoleHome('admin', {
   extra(user, el) {
     const draw = async () => {
       render(el, loadingBlock('Loading the queue…'));
       try {
-        const [queue, stats] = await Promise.all([getQueue(), getStats()]);
+        const all = await listApprovals();
+        const pending = all.filter((a) => a.status === 'pending');
+        const decided = all.filter((a) => ['approved', 'rejected'].includes(a.status)).slice(0, 5);
+        const count = (t) => pending.filter((a) => a.type === t).length;
         render(el, html`
           <section aria-labelledby="ops-title">
-            <h2 id="ops-title" class="section-title">Operations</h2>
+            <h2 id="ops-title" class="section-title">Waiting for review</h2>
             ${statGrid([
-              { label: 'Pending venues', value: stats.pendingVenues, icon: '🏢' },
-              { label: 'Pending drivers', value: stats.pendingDrivers, icon: '🚗', demo: true },
-              { label: 'Reports today', value: stats.reportsToday, icon: '🚩', demo: true },
-              { label: 'Payments to reconcile', value: stats.paymentsToReconcile, icon: '💰', demo: true },
+              { label: 'Events', value: count('event'), icon: '🎤' },
+              { label: 'Venues', value: count('venue'), icon: '🏢' },
+              { label: 'Verifications', value: count('verification'), icon: '🪪' },
             ])}
           </section>
           <section class="panel" aria-labelledby="queue-title">
-            <h2 id="queue-title">Verification queue <span class="demo-tag">Demo</span></h2>
+            <h2 id="queue-title">Approvals</h2>
             ${dataTable({
-              caption: 'Verification queue',
+              caption: 'Approvals waiting for review',
               columns: [
-                { label: 'Item', key: 'title' },
-                { label: 'Status', render: (q) => statusPill(q.approved ? 'approved' : 'pending') },
-                { label: 'Action', align: 'end', render: (q) => (q.approved ? '—' : html`<button type="button" class="btn btn-amber btn-sm" data-action="approve" data-id="${q.id}">Approve</button>`) },
+                { label: 'Type', render: (a) => `${ICON[a.type]} ${APPROVAL_TYPES[a.type]}` },
+                { label: 'Item', render: (a) => html`<b>${a.title}</b><span class="small"> · ${a.submittedByName} · ${timeAgo(a.submittedAt)}${a.data.fileName ? ` · ${a.data.fileName}` : ''}</span>` },
+                { label: 'Action', align: 'end', render: (a) => html`<span class="row">
+                  <button type="button" class="btn btn-amber btn-sm" data-action="approve" data-id="${a.id}" data-title="${a.title}">Approve</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-action="reject" data-id="${a.id}" data-title="${a.title}">Reject</button></span>` },
               ],
-              rows: queue,
-              empty: { title: 'Queue is clear', text: 'Nothing is waiting for review.' },
+              rows: pending,
+              empty: { title: 'Queue is clear', text: 'New events, venues and verifications appear here.' },
             })}
+            ${decided.length ? html`<h3 class="sub-title">Recently decided</h3><ul class="link-list">${decided.map((a) => html`<li><span><b>${a.title}</b><span class="small">${APPROVAL_TYPES[a.type]} · ${a.decidedByName}${a.reason ? ` · ${a.reason}` : ''}</span></span>${statusPill(a.status)}</li>`)}</ul>` : ''}
           </section>`);
-      } catch {
+      } catch (err) {
+        console.error(err);
         render(el, errorBlock("Couldn't load the queue."));
       }
     };
     draw();
     onAction(el, {
       async approve(btn) {
-        const ok = await confirmAction({ title: 'Approve this item?', message: 'It will be marked as verified.', confirmLabel: 'Approve' });
-        if (!ok) return;
-        await approve(btn.dataset.id);
-        logAction(user, 'approval.approve', btn.dataset.id, 'Verification queue (demo)');
-        toast('Approved (demo)');
+        if (!await confirmAction({ title: `Approve “${btn.dataset.title}”?`, message: 'It goes live (or the account is verified) and the applicant is notified.', confirmLabel: 'Approve' })) return;
+        try { await decide(btn.dataset.id, { approve: true, by: user }); toast('Approved — the applicant was notified'); } catch (err) { toast(err.message); }
+        draw();
+      },
+      async reject(btn) {
+        const reason = await reasonModal({ title: `Reject “${btn.dataset.title}”?`, message: 'The applicant sees your reason and can fix it and resubmit.', label: 'Reason', confirmLabel: 'Reject' });
+        if (!reason) return;
+        try { await decide(btn.dataset.id, { approve: false, reason, by: user }); toast('Rejected — the applicant was notified'); } catch (err) { toast(err.message); }
         draw();
       },
       retry: draw,

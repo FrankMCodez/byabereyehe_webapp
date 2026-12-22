@@ -51,13 +51,21 @@ All demo accounts are fictional. Sign-in, bookings, payments, rides and approval
 
 **General user area** (`pages/user/`): dashboard (active ride, upcoming bookings, saved events, picks from your interests, Tonight / Weekend / Christmas rails), Saved & groups (saved events and venues, group plans with invite link and voting), My bookings (codes, receipts, cancel with refund, history), Rides (Ride Me Home or private cab, live trip with ETA, SOS and trip sharing, rating, history), Wallet (MoMo / Airtel methods, transactions), Profile and Settings (interests, home area, budget, emergency contact). Booking and requesting rides need a General user account; the public Saved, Bookings and Ride pages send signed-in users to their own area.
 
+**Event organizer area** (`pages/organizer/`): dashboard (events by status, tickets sold, net sales, attendees today, alerts), My events (drafts, in review, live, past, rejected, cancelled), event editor (venue picker, ticket types, table packages; save draft or submit for review), Tickets & check-in (sold / left per type, demo scanner and code entry, attendee list, CSV export), Promotion (sponsored listing request, share links, discount codes), Earnings & payouts, and Settings (organizer profile, verification, payout details, team members).
+
+**Business owner area** (`pages/business/`): dashboard (today's bookings, occupancy, estimated revenue, rating, decisions waiting), Bookings & tables (accept / decline with a reason, two-week calendar, check-in by code, no-shows), My venues (edit profile, photos placeholder, opening hours, tables and capacity; add a venue for review), Offers & events (offers on the venue page, organizer hosting requests, sponsored listing), Reviews (replies show on the venue page), Earnings & payouts, Staff, and Settings (business profile, verification, payout details, default hours).
+
+**Approvals (step 3 stub):** organizer events, new venues and verification documents go to the System admin dashboard, where they're approved or rejected with a reason. Approved events appear in Discover and on the venue page; approved verifications show a "Verified" badge. The full admin queue comes in step 5.
+
+**Demo content:** the demo owner runs a made-up venue, *Demo Rooftop Lounge*, and the demo organizer has made-up events. They carry a **Demo listing** badge, as do its reviews, offer and earnings history. Real listings keep their source badges.
+
 Until drivers accept trips themselves (step 4), a labelled **demo dispatch** assigns the demo night driver a few seconds after a request.
 
 Role areas are being built in steps on the `feature/role-dashboards` branch:
 
 1. Foundation: demo sign-in, role switcher, route guard, dashboard shell, shared components, notifications, settings. ✅
 2. General user area. ✅
-3. Event organizer and Business owner areas.
+3. Event organizer and Business owner areas (with the admin approval stub). ✅
 4. Night driver and Private car provider areas.
 5. System admin area.
 6. Super admin area.

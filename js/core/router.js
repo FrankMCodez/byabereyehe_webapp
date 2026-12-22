@@ -43,6 +43,22 @@ const ROLE_EXTRA_SCREENS = {
     rides:    { title: 'Rides',          icon: '🚗', flag: 'rideMeHome' },
     wallet:   { title: 'Wallet',         icon: '💳' },
   },
+  organizer: {
+    events:       { title: 'My events',           icon: '🎤' },
+    'event-edit': { title: 'Event editor',        icon: '✏️', nav: false },
+    attendees:    { title: 'Tickets & check-in',  icon: '🎫' },
+    promotion:    { title: 'Promotion',           icon: '📣' },
+    earnings:     { title: 'Earnings & payouts',  icon: '💰' },
+  },
+  business: {
+    bookings:     { title: 'Bookings & tables',   icon: '🍽️' },
+    venues:       { title: 'My venues',           icon: '🏢' },
+    'venue-edit': { title: 'Edit venue',          icon: '✏️', nav: false },
+    offers:       { title: 'Offers & events',     icon: '🎉' },
+    reviews:      { title: 'Reviews',             icon: '⭐' },
+    earnings:     { title: 'Earnings & payouts',  icon: '💰' },
+    staff:        { title: 'Staff',               icon: '👥' },
+  },
 };
 
 const ROLE_ROUTES = {};
@@ -66,8 +82,8 @@ export const ROUTES = Object.freeze({ ...PUBLIC_ROUTES, ...ROLE_ROUTES });
  */
 export const ROLE_NAV = Object.freeze({
   user:       ['user/dashboard', 'events', 'venues', 'map', 'user/saved', 'user/bookings', 'user/rides', 'user/wallet', 'user/profile', 'user/settings'],
-  business:   ['business/dashboard', 'venues', 'events', 'business/profile', 'business/settings'],
-  organizer:  ['organizer/dashboard', 'events', 'venues', 'organizer/profile', 'organizer/settings'],
+  business:   ['business/dashboard', 'business/bookings', 'business/venues', 'business/offers', 'business/reviews', 'business/earnings', 'business/staff', 'venues', 'business/profile', 'business/settings'],
+  organizer:  ['organizer/dashboard', 'organizer/events', 'organizer/attendees', 'organizer/promotion', 'organizer/earnings', 'events', 'venues', 'organizer/profile', 'organizer/settings'],
   driver:     ['driver/dashboard', 'map', 'driver/profile', 'driver/settings'],
   provider:   ['provider/dashboard', 'map', 'provider/profile', 'provider/settings'],
   admin:      ['admin/dashboard', 'events', 'venues', 'admin/profile', 'admin/settings'],
@@ -77,6 +93,8 @@ export const ROLE_NAV = Object.freeze({
 /** Phone bottom tab bar: up to four items per role, plus "More". */
 export const ROLE_TABS = Object.freeze({
   user: ['user/dashboard', 'events', 'user/bookings', 'user/rides'],
+  organizer: ['organizer/dashboard', 'organizer/events', 'organizer/attendees', 'organizer/earnings'],
+  business: ['business/dashboard', 'business/bookings', 'business/venues', 'business/reviews'],
 });
 
 export function tabsFor(role) {

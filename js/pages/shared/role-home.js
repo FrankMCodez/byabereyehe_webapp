@@ -1,6 +1,5 @@
 /**
- * Starter dashboard used by every role until its own dashboard is built in
- * later steps: greeting, quick actions, notifications and what's coming.
+ * Starter dashboard for roles whose own dashboard is built in later steps: greeting, quick actions, notifications and what's coming.
  * Roles can pass `extra(user)` to add widgets (business KPIs, admin queue…).
  */
 import { initShell } from '../../components/dashboard-shell.js';
@@ -11,9 +10,6 @@ import { statusPill } from '../../components/status-pill.js';
 import { mountNotificationList } from '../../components/notification-list.js';
 
 const COMING = {
-  user: { step: 2, items: ['Saved events & group plans', 'Bookings with receipts', 'Ride Me Home trips and history', 'Wallet (MoMo / Airtel)', 'Interests, home area and emergency contact settings'] },
-  business: { step: 3, items: ['Venue profile, tables and capacity', 'Table reservations: accept, check in, no-shows', 'Offers and hosted events', 'Reviews and replies', 'Earnings, payouts and staff'] },
-  organizer: { step: 3, items: ['Create events and submit them for approval', 'Ticket types and table packages', 'Attendees and QR check-in', 'Promotion and discount codes', 'Earnings and payouts'] },
   driver: { step: 4, items: ['Go online / offline', 'Trip requests with countdown', 'Active trip: checklist, SOS, end trip, rating', 'Earnings and payouts', 'ID, licence and insurance documents'] },
   provider: { step: 4, items: ['Cars and availability', 'Private-cab bookings: assign car and driver', 'Drivers and their documents', 'Earnings by car and driver'] },
   admin: { step: 5, items: ['Approvals queue with reasons', 'Content moderation', 'Users and roles', 'Bookings, rides and SOS oversight', 'Support inbox'] },

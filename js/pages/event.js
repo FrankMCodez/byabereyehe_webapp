@@ -11,6 +11,8 @@ import { getEvent, dateLabel, isPast } from '../services/events.js';
 import { isSaved, toggleSaved } from '../services/saved.js';
 import { listPlans, addEventToPlan } from '../services/plans.js';
 import { isEnabled } from '../services/platform.js';
+import { ticketsLeft, packagesLeft } from '../services/bookings.js';
+import { money } from '../core/format.js';
 import { currentUser } from '../services/auth.js';
 import { sourceBadge } from '../components/source-badge.js';
 import { eventBookingPanel, bindBookingForm } from '../components/booking-form.js';
@@ -41,6 +43,16 @@ async function planPanel() {
     </div>`;
 }
 
+function ticketList() {
+  const types = event.ticketTypes || [];
+  const pkgs = event.tablePackages || [];
+  if (!types.length && !pkgs.length) return '';
+  return html`<ul class="link-list">
+    ${types.map((t) => html`<li><span><b>${t.name}</b><span class="small">${ticketsLeft(event, t.id) ? `${ticketsLeft(event, t.id)} left` : 'Sold out'}</span></span><b>${t.price ? money(t.price) : 'Free'}</b></li>`)}
+    ${pkgs.map((p) => html`<li><span><b>🍽️ ${p.name}</b><span class="small">${p.guests} guests · ${packagesLeft(event, p.id) ? `${packagesLeft(event, p.id)} left` : 'Sold out'}</span></span><b>${money(p.price)}</b></li>`)}
+  </ul>`;
+}
+
 function venueLine() {
   return event.venue ? html`<a href="${url('venue', { id: event.venue.id })}">${event.venueName}</a>` : event.venueName;
 }
@@ -63,7 +75,10 @@ async function template() {
       <h1>${event.title}</h1>
       <p class="meta meta-lg">📍 ${venueLine()} · ${event.area}<br>🗓️ ${dateLabel(event)}<br>💰 ${event.priceLabel}</p>
       <p class="body-text">${event.description}</p>
-      <p class="small">Source: <a href="${event.source.url}" target="_blank" rel="noopener">View the original listing ↗</a> — confirm time and price there before going.</p>
+      ${event.isOrganizerEvent ? html`
+        ${ticketList()}
+        <p class="small">Listed on Byabereyehe by ${event.organizer}. <span class="demo-tag">Demo</span> This is a demo event, not a real one.</p>`
+      : html`<p class="small">Source: <a href="${event.source.url}" target="_blank" rel="noopener">View the original listing ↗</a> — confirm time and price there before going.</p>`}
       <div class="row">
         ${event.venue ? html`<a class="btn btn-outline btn-sm" href="${url('map', { venue: event.venue.id })}">🗺️ Show on map</a>
                             <a class="btn btn-outline btn-sm" href="${url('venue', { id: event.venue.id })}">📍 Venue profile</a>` : ''}

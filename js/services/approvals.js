@@ -2,8 +2,8 @@
  * Approvals queue shared by all roles: organizers submit events, owners submit
  * venues, drivers / providers / organizers submit verification documents.
  * System admins (and super admins) decide. Each decision notifies the
- * applicant, is written to the audit log, and runs any handler registered for
- * that type (e.g. publishing an approved event into discovery).
+ * applicant, is written to the audit log, and is applied by the service that
+ * owns that type (e.g. publishing an approved event into discovery).
  * DEMO: stored on this device. BACKEND TODO: moderation API.
  */
 import { storage } from '../core/storage.js';
@@ -11,7 +11,13 @@ import { notify } from './notifications.js';
 import { logAction } from './audit.js';
 
 const KEY = 'approvals';
-const handlers = {};
+
+/** The service that applies a decision for each type (loaded on demand to avoid import cycles). */
+const APPLIERS = {
+  event: () => import('./organizer.js'),
+  venue: () => import('./venues.js'),
+  verification: () => import('./verification.js'),
+};
 
 export const APPROVAL_TYPES = Object.freeze({
   event: 'Event',
@@ -22,11 +28,6 @@ export const APPROVAL_TYPES = Object.freeze({
 function all() {
   const list = storage.get(KEY, []);
   return Array.isArray(list) ? list : [];
-}
-
-/** Domain services register what happens when an item of their type is decided. */
-export function onDecision(type, handler) {
-  handlers[type] = handler;
 }
 
 export async function submitForApproval({ type, subjectId, title, submittedBy, data = {} }) {
@@ -64,6 +65,17 @@ export async function decide(id, { approve, reason = '', by }) {
     title: `${APPROVAL_TYPES[item.type]} ${approve ? 'approved' : 'rejected'}: ${item.title}`,
     body: approve ? 'It is now live on Byabereyehe.' : `Reason: ${reason.trim()}`,
   });
-  if (handlers[item.type]) await handlers[item.type](decided);
+  const service = await APPLIERS[item.type]();
+  await service.applyDecision(decided);
   return decided;
+}
+
+/** The applicant takes a pending request back (e.g. to edit an event). */
+export async function withdrawApproval(type, subjectId) {
+  storage.set(KEY, all().map((a) => (a.type === type && a.subjectId === subjectId && a.status === 'pending' ? { ...a, status: 'withdrawn' } : a)));
+}
+
+/** Latest request for a subject, in any state (or null). */
+export async function latestApproval(type, subjectId) {
+  return all().find((a) => a.type === type && a.subjectId === subjectId) || null;
 }

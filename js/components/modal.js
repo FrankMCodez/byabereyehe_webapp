@@ -48,3 +48,30 @@ export async function confirmAction({ title, message, confirmLabel = 'Confirm', 
   });
   return value === 'yes';
 }
+
+/**
+ * Ask for a reason before a destructive or negative action (decline, reject,
+ * cancel). The confirm button stays disabled until a reason is typed.
+ * Resolves with the reason, or null when dismissed.
+ */
+export async function reasonModal({ title, message, label = 'Reason', placeholder = '', confirmLabel = 'Confirm', danger = true }) {
+  let reason = '';
+  const value = await openModal({
+    title,
+    body: html`<p>${message}</p>
+      <div class="form-field">
+        <label for="modal-reason">${label} <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="modal-reason" rows="3" aria-required="true" aria-describedby="modal-reason-hint" placeholder="${placeholder}"></textarea>
+        <span class="field-hint" id="modal-reason-hint">Required — the other person sees this.</span>
+      </div>`,
+    actions: [{ label: 'Go back', value: 'no', variant: 'btn-outline' }, { label: confirmLabel, value: 'yes', variant: danger ? 'btn-danger' : 'btn-amber' }],
+    onOpen(dialog) {
+      const yes = dialog.querySelector('button[value="yes"]');
+      const box = dialog.querySelector('#modal-reason');
+      yes.disabled = true;
+      box.addEventListener('input', () => { reason = box.value.trim(); yes.disabled = !reason; });
+      box.focus();
+    },
+  });
+  return value === 'yes' && reason ? reason : null;
+}

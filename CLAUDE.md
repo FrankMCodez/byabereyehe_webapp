@@ -35,7 +35,10 @@ See `README.md` for the full tree and the page list. In short:
 - **Role areas:** `pages/<role>/<screen>.html` + `js/pages/<role>-<screen>.js`, registered via `ROLE_SCREENS` / `ROLE_NAV` in `js/core/router.js`, rendered inside `initShell()`. Shared logic goes in `js/pages/shared/`.
 - **Cross-role actions** go through services that notify the affected role (`services/notifications.js`), log admin actions (`services/audit.js`) and use the shared approvals queue (`services/approvals.js`).
 - **Data flows (demo, localStorage):** bookings (`services/bookings.js`) move `requested → confirmed → checked-in` (or `declined / cancelled / no-show`); paid tickets are confirmed at once and charged to the wallet (`services/wallet.js`), cancellations refund. Trips (`services/rides.js`) move `searching → assigned → on-trip → completed` (or `cancelled`); until step 4, `demoDispatch()` assigns the demo driver. Fees and feature flags come from `services/platform.js` (Super Admin edits them in step 6) — read them, never hard-code them.
-- **Forms:** build fields with `components/form-field.js`, validate with `validateForm()` (inline errors), confirm destructive actions with `confirmAction()` from `components/modal.js`, and toast every save.
+- **Events and venues (step 3):** organizer events live in `services/events.js` (store) and `services/organizer.js` (actions): `draft → pending → live | rejected`, or `cancelled` (refunds every booking). Only `live` events and venues are public. Venue owners are set by `venue.ownerId`; owner edits are patches in `services/venues.js`.
+- **Approvals:** `services/approvals.js` sends each decision to the service that owns the type (`APPLIERS`: event → organizer.js, venue → venues.js, verification → verification.js). A new approval type needs an `applyDecision(item)` there.
+- **Demo content:** anything made up (demo venue, organizer events, reviews, earnings history, payouts) carries `demo: true` or a "Demo listing" badge on screen. Never give a real venue an owner, reviews or ratings.
+- **Forms:** build fields with `components/form-field.js`, validate with `validateForm()` (inline errors), confirm destructive actions with `confirmAction()` (or `reasonModal()` when the other person needs a reason) from `components/modal.js`, and toast every save.
 - **No inline styles in new code;** use `css/dashboard.css` and existing tokens.
 - **Honest UI:** sign-in, bookings, payments, ride matching and approvals are demo interactions; the banner and `Demo` tags say so. Seed data other than the sourced event listings is marked demo. Never invent real events, prices, ratings or people.
 - **Data:** event listings were checked on 16 Dec 2026 against their Facebook/Instagram sources and link to them. Venue positions are approximate. Map overlays are sample data.
@@ -64,6 +67,72 @@ git config core.hooksPath .githooks
 Each person who clones the repository runs this command once. Git doesn't switch hooks on by itself, for security reasons.
 
 <!-- CHANGELOG:START -->
+
+### 2026-12-22 22:38 · Frank Shimirwa Muyoboke · `feature/role-dashboards`
+Role dashboards step 3: Event organizer and Business owner
+
+- Modified: `README.md`
+- Modified: `css/base.css`
+- Modified: `css/dashboard.css`
+- Added: `js/components/bar-chart.js`
+- Modified: `js/components/booking-form.js`
+- Modified: `js/components/modal.js`
+- Added: `js/components/payout-panel.js`
+- Modified: `js/components/source-badge.js`
+- Added: `js/components/stars.js`
+- Modified: `js/components/venue-card.js`
+- Modified: `js/core/router.js`
+- Deleted: `js/data/admin.js`
+- Modified: `js/data/business.js`
+- Added: `js/data/organizer.js`
+- Added: `js/data/payouts.js`
+- Modified: `js/data/users.js`
+- Modified: `js/pages/admin-dashboard.js`
+- Added: `js/pages/business-bookings.js`
+- Modified: `js/pages/business-dashboard.js`
+- Added: `js/pages/business-earnings.js`
+- Added: `js/pages/business-offers.js`
+- Modified: `js/pages/business-profile.js`
+- Added: `js/pages/business-reviews.js`
+- Modified: `js/pages/business-settings.js`
+- Added: `js/pages/business-staff.js`
+- Added: `js/pages/business-venue-edit.js`
+- Added: `js/pages/business-venues.js`
+- Modified: `js/pages/event.js`
+- Added: `js/pages/organizer-attendees.js`
+- Modified: `js/pages/organizer-dashboard.js`
+- Added: `js/pages/organizer-earnings.js`
+- Added: `js/pages/organizer-event-edit.js`
+- Added: `js/pages/organizer-events.js`
+- Modified: `js/pages/organizer-profile.js`
+- Added: `js/pages/organizer-promotion.js`
+- Modified: `js/pages/organizer-settings.js`
+- Modified: `js/pages/shared/role-home.js`
+- Added: `js/pages/shared/role-sections.js`
+- Modified: `js/pages/venue.js`
+- Deleted: `js/services/admin.js`
+- Modified: `js/services/approvals.js`
+- Modified: `js/services/bookings.js`
+- Modified: `js/services/business.js`
+- Added: `js/services/discounts.js`
+- Modified: `js/services/events.js`
+- Added: `js/services/organizer.js`
+- Modified: `js/services/payouts.js`
+- Added: `js/services/promotions.js`
+- Modified: `js/services/venues.js`
+- Added: `js/services/verification.js`
+- Added: `pages/business/bookings.html`
+- Added: `pages/business/earnings.html`
+- Added: `pages/business/offers.html`
+- Added: `pages/business/reviews.html`
+- Added: `pages/business/staff.html`
+- Added: `pages/business/venue-edit.html`
+- Added: `pages/business/venues.html`
+- Added: `pages/organizer/attendees.html`
+- Added: `pages/organizer/earnings.html`
+- Added: `pages/organizer/event-edit.html`
+- Added: `pages/organizer/events.html`
+- Added: `pages/organizer/promotion.html`
 
 ### 2026-12-22 21:59 · Frank Shimirwa Muyoboke · `feature/role-dashboards`
 Role dashboards step 2: General user area

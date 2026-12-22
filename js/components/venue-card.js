@@ -2,13 +2,14 @@
 import { html } from '../core/dom.js';
 import { url } from '../core/router.js';
 import { plural } from '../core/format.js';
+import { venueBadge } from './source-badge.js';
 
 export function venueCard(venue, upcomingCount = 0) {
   const href = url('venue', { id: venue.id });
   return html`
     <article class="card">
       <div class="card-top">
-        <span class="badge badge-cat">${venue.category}</span>
+        ${venueBadge(venue)} <span class="badge badge-cat">${venue.category}</span>
         ${upcomingCount ? html` <span class="badge badge-muted">${plural(upcomingCount, 'upcoming event')}</span>` : ''}
         <h3><a href="${href}">${venue.name}</a></h3>
         <div class="meta">📍 ${venue.area}<br>${venue.handles}</div>
