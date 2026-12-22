@@ -1,0 +1,21 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies / build output (for when the project grows)
+node_modules/
+dist/
+build/
+.next/
+
+# Secrets — never commit these
+.env
+.env.*
+*.keystore
+*.jks
+
+# Mobile artifacts (kept aside for now)
+*.apk
+*.apk.idsig
+android/build/
